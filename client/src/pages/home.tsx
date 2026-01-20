@@ -1,10 +1,13 @@
 import Layout from "@/components/layout";
 import HeroSlider from "@/components/hero-slider";
 import { subsidiaries, mainStats, testimonials, news } from "@/lib/data";
-import { ArrowRight, Quote, ChevronRight } from "lucide-react";
+import { ArrowRight, Quote, ChevronRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { motion, useScroll, useTransform, useSpring, useInView } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -13,6 +16,48 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 
+function Counter({ value, label, icon: Icon }: any) {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+  const target = parseInt(value.replace(/\D/g, ''));
+
+  useEffect(() => {
+    if (isInView) {
+      let start = 0;
+      const duration = 2000;
+      const increment = target / (duration / 16);
+      
+      const timer = setInterval(() => {
+        start += increment;
+        if (start >= target) {
+          setCount(target);
+          clearInterval(timer);
+        } else {
+          setCount(Math.floor(start));
+        }
+      }, 16);
+      return () => clearInterval(timer);
+    }
+  }, [isInView, target]);
+
+  return (
+    <div ref={ref} className="text-center space-y-2">
+      <motion.div 
+        initial={{ scale: 0.5, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        className="mx-auto w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-4 rotate-3"
+      >
+        <Icon className="w-8 h-8" />
+      </motion.div>
+      <h3 className="text-4xl md:text-5xl font-heading font-bold text-slate-900">
+        {count}{value.includes('+') ? '+' : value.includes('%') ? '%' : ''}
+      </h3>
+      <p className="text-muted-foreground font-medium uppercase tracking-widest text-xs">{label}</p>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <Layout>
@@ -20,17 +65,11 @@ export default function Home() {
       <HeroSlider />
 
       {/* Intro Stats Section */}
-      <section className="py-16 bg-white relative z-10 -mt-10 rounded-t-3xl shadow-xl mx-4 lg:mx-12">
+      <section className="py-24 bg-white relative z-10 -mt-16 rounded-t-[3rem] shadow-2xl mx-4 lg:mx-12 border-x border-t border-slate-100">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
             {mainStats.map((stat, idx) => (
-              <div key={idx} className="text-center space-y-2">
-                <div className="mx-auto w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4">
-                  <stat.icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-3xl md:text-4xl font-heading font-bold text-slate-900">{stat.value}</h3>
-                <p className="text-muted-foreground font-medium">{stat.label}</p>
-              </div>
+              <Counter key={idx} {...stat} />
             ))}
           </div>
         </div>
@@ -113,46 +152,57 @@ export default function Home() {
       </section>
 
       {/* Latest News */}
-      <section className="py-20 bg-white">
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
-          <div className="flex justify-between items-end mb-12">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-heading font-bold text-slate-900 mb-2">Actualités</h2>
-              <p className="text-slate-600">Les dernières nouvelles du GIE et de ses filiales.</p>
+          <div className="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
+            <div className="text-center md:text-left">
+              <h2 className="text-3xl md:text-5xl font-heading font-bold text-slate-900 mb-4">Actualités & Media</h2>
+              <p className="text-slate-500 max-w-md">Plongez au cœur de l'action avec nos dernières vidéos et reportages.</p>
             </div>
             <Link href="/actualites">
-              <Button variant="outline" className="hidden md:flex">Voir tout <ChevronRight className="ml-2 w-4 h-4" /></Button>
+              <Button size="lg" className="rounded-full bg-primary font-bold shadow-lg shadow-primary/20">Explorer le Blog <ChevronRight className="ml-2 w-5 h-5" /></Button>
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {news.map((item) => (
-              <div key={item.id} className="group cursor-pointer">
-                <div className="relative h-60 rounded-xl overflow-hidden mb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {news.map((item, idx) => (
+              <motion.div 
+                key={item.id} 
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                className="group cursor-pointer"
+              >
+                <div className="relative h-[450px] rounded-[2rem] overflow-hidden mb-6 shadow-2xl image-hover-blue">
                   <img 
-                    src={item.image} 
+                    src={idx === 0 ? "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=800" : 
+                         idx === 1 ? "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" :
+                         "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=800"} 
                     alt={item.title} 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                   />
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded text-xs font-bold text-slate-900">
-                    {item.category}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-80" />
+                  
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-30">
+                    <div className="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/40">
+                      <Play className="w-8 h-8 text-white fill-white" />
+                    </div>
+                  </div>
+
+                  <div className="absolute bottom-8 left-8 right-8 text-white z-40">
+                    <Badge className="bg-secondary text-primary border-none mb-4 font-bold">{item.category}</Badge>
+                    <p className="text-xs font-bold text-white/70 mb-2 uppercase tracking-widest">{item.date}</p>
+                    <h3 className="text-2xl font-bold leading-tight mb-4 group-hover:text-secondary transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-white/80 line-clamp-2 font-light">
+                      {item.excerpt}
+                    </p>
                   </div>
                 </div>
-                <p className="text-sm text-slate-500 mb-2">{item.date}</p>
-                <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-primary transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-slate-600 text-sm line-clamp-2">
-                  {item.excerpt}
-                </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
-          
-          <div className="mt-8 text-center md:hidden">
-            <Link href="/actualites">
-              <Button variant="outline">Voir toutes les actualités</Button>
-            </Link>
           </div>
         </div>
       </section>

@@ -57,14 +57,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <header
         className={cn(
           "sticky top-0 z-50 w-full transition-all duration-300 border-b border-transparent",
-          scrolled ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm border-border" : "bg-white"
+          scrolled ? "bg-background/80 backdrop-blur-md shadow-sm border-border" : "bg-transparent"
         )}
       >
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           {/* Logo */}
           <Link href="/">
             <a className="flex items-center gap-2">
-              <img src="/attached_assets/GIE_1768911375607.png" alt="GIE BAOBAB" className="h-16 w-auto object-contain" />
+              <img src="/attached_assets/GIE_1768912795235.png" alt="GIE BAOBAB" className="h-16 w-auto object-contain" />
               <div className="hidden lg:block leading-tight">
                 <h1 className="font-heading font-bold text-lg text-primary">GIE BAOBAB</h1>
                 <p className="text-xs text-muted-foreground tracking-widest">DE L'OGOOUE</p>
@@ -119,6 +119,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <Link href="/actualites">
                     <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                       Actualités
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <Link href="/portfolio">
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      Portfolio
                     </NavigationMenuLink>
                   </Link>
                 </NavigationMenuItem>
@@ -213,7 +221,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {/* Brand */}
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <img src="/attached_assets/GIE_1768911375607.png" alt="GIE Logo" className="h-12 w-auto bg-white rounded p-1" />
+                <img src="/attached_assets/GIE_1768912795235.png" alt="GIE Logo" className="h-12 w-auto bg-white rounded p-1" />
                 <span className="font-heading font-bold text-xl text-white">GIE BAOBAB</span>
               </div>
               <p className="text-sm text-slate-400">

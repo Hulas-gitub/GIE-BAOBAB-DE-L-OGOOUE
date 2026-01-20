@@ -9,6 +9,7 @@ import { Link } from "wouter";
 import { toast } from "@/hooks/use-toast";
 import LoginModal from "@/components/login-modal";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
 export default function NewsPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -17,6 +18,11 @@ export default function NewsPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [commentText, setCommentText] = useState("");
   const [likes, setLikes] = useState<Record<number, number>>({ 1: 24, 2: 15, 3: 42 });
+  const [activeComments, setActiveComments] = useState<Record<number, boolean>>({});
+  const [commentsList, setCommentsList] = useState<Record<number, {id: number, user: string, text: string, date: string}[]>>({
+    1: [{ id: 101, user: "Moussa B.", text: "Superbe inauguration ! Fier du GIE.", date: "16 Jan 2026" }],
+    2: [{ id: 102, user: "Alice G.", text: "Les nouveaux SUV sont magnifiques.", date: "11 Jan 2026" }]
+  });
 
   const categories = ["Tous", "Institutionnel", ...subsidiaries.map(s => s.shortName)];
 
@@ -40,11 +46,21 @@ export default function NewsPage() {
     }
   };
 
-  const handleComment = (e: React.FormEvent) => {
+  const handleComment = (e: React.FormEvent, itemId: number) => {
     e.preventDefault();
     if (handleInteraction("commenter")) {
       if (!commentText.trim()) return;
-      toast({ title: "Commentaire envoyé", description: "Votre commentaire sera visible après modération." });
+      const newComment = {
+        id: Date.now(),
+        user: "Vous (Membre)",
+        text: commentText,
+        date: "Aujourd'hui"
+      };
+      setCommentsList(prev => ({
+        ...prev,
+        [itemId]: [newComment, ...(prev[itemId] || [])]
+      }));
+      toast({ title: "Commentaire publié", description: "Votre message est maintenant visible." });
       setCommentText("");
     }
   };
@@ -62,11 +78,25 @@ export default function NewsPage() {
 
   return (
     <Layout>
-      <div className="bg-slate-900 text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4">Actualités</h1>
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
-            Restez informé des dernières réalisations, événements et annonces du GIE Baobab de l'Ogooué.
+      <div className="relative h-[400px] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1491336477066-31156b5e4f35?auto=format&fit=crop&q=80&w=1600" 
+            className="w-full h-full object-cover" 
+            alt="News Banner" 
+          />
+          <div className="absolute inset-0 bg-primary/70 backdrop-blur-sm"></div>
+        </div>
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-6xl font-heading font-bold text-white mb-6"
+          >
+            Actualités
+          </motion.h1>
+          <p className="text-white/80 max-w-2xl mx-auto italic font-light text-lg">
+            Restez au cœur de l'excellence du GIE Baobab de l'Ogooué à travers nos récits et réalisations.
           </p>
         </div>
       </div>
@@ -138,35 +168,53 @@ export default function NewsPage() {
                         <ThumbsUp className={cn("h-4 w-4", isLoggedIn && "fill-primary text-primary")} />
                         {likes[item.id] || 0}
                       </button>
-                      <div className="flex items-center gap-1.5 text-slate-500 text-sm font-medium">
+                      <button 
+                        onClick={() => setActiveComments(prev => ({ ...prev, [item.id]: !prev[item.id] }))}
+                        className="flex items-center gap-1.5 text-slate-500 hover:text-primary transition-colors text-sm font-medium"
+                      >
                         <MessageCircle className="h-4 w-4" />
-                        {item.id * 3}
-                      </div>
+                        {(commentsList[item.id]?.length || 0) + (item.id * 3)}
+                      </button>
                     </div>
-                    <Button variant="ghost" size="sm" className="text-primary font-bold">
-                      Voir plus
-                    </Button>
                   </div>
 
-                  {/* Comment Space */}
-                  <div className="space-y-3">
-                    <div className="flex gap-3 items-start">
-                      <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
-                        <User className="h-4 w-4 text-slate-400" />
+                  {/* Comments Display Area */}
+                  {activeComments[item.id] && (
+                    <motion.div 
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      className="space-y-4 pt-4 border-t border-slate-50"
+                    >
+                      <div className="max-h-40 overflow-y-auto space-y-3 pr-2 scrollbar-hide">
+                        {(commentsList[item.id] || []).map(comment => (
+                          <div key={comment.id} className="bg-slate-50 p-3 rounded-xl text-xs">
+                            <div className="flex justify-between mb-1">
+                              <span className="font-bold text-primary">{comment.user}</span>
+                              <span className="text-slate-400">{comment.date}</span>
+                            </div>
+                            <p className="text-slate-600 italic">"{comment.text}"</p>
+                          </div>
+                        ))}
                       </div>
-                      <form onSubmit={handleComment} className="flex-1 flex gap-2">
-                        <Input 
-                          placeholder="Ajouter un commentaire..." 
-                          className="h-8 text-xs bg-slate-50 border-none focus-visible:ring-1"
-                          value={commentText}
-                          onChange={(e) => setCommentText(e.target.value)}
-                        />
-                        <Button type="submit" size="icon" className="h-8 w-8 bg-primary rounded-full cursor-pointer">
-                          <Send className="h-3 w-3" />
-                        </Button>
-                      </form>
-                    </div>
-                  </div>
+
+                      <div className="flex gap-3 items-start">
+                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                          <User className="h-4 w-4 text-primary" />
+                        </div>
+                        <form onSubmit={(e) => handleComment(e, item.id)} className="flex-1 flex gap-2">
+                          <Input 
+                            placeholder="Écrire un commentaire..." 
+                            className="h-8 text-[10px] bg-white border-slate-200"
+                            value={commentText}
+                            onChange={(e) => setCommentText(e.target.value)}
+                          />
+                          <Button type="submit" size="icon" className="h-8 w-8 bg-primary rounded-full shrink-0">
+                            <Send className="h-3 w-3" />
+                          </Button>
+                        </form>
+                      </div>
+                    </motion.div>
+                  )}
                 </div>
               </div>
             </div>

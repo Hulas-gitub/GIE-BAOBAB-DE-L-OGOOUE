@@ -60,6 +60,21 @@
   }
 }
 
+@layer components {
+  .image-hover-blue {
+    @apply relative overflow-hidden;
+  }
+  
+  .image-hover-blue::after {
+    content: '';
+    @apply absolute inset-0 bg-sky-400/0 transition-all duration-500 pointer-events-none z-20;
+  }
+  
+  .image-hover-blue:hover::after {
+    @apply bg-sky-400/20 backdrop-blur-[2px];
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;

@@ -3,14 +3,29 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function ContactPage() {
   return (
     <Layout>
-      <div className="bg-slate-900 text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4">Contactez-nous</h1>
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+      <div className="relative h-[400px] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&q=80&w=1600" 
+            className="w-full h-full object-cover" 
+            alt="Contact Banner" 
+          />
+          <div className="absolute inset-0 bg-primary/80 backdrop-blur-sm"></div>
+        </div>
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-6xl font-heading font-bold text-white mb-4 uppercase tracking-tighter"
+          >
+            Contactez-nous
+          </motion.h1>
+          <p className="text-white/80 max-w-2xl mx-auto italic font-light text-lg">
             Une question ? Un projet ? Notre équipe est à votre écoute pour vous répondre dans les plus brefs délais.
           </p>
         </div>
@@ -102,10 +117,14 @@ export default function ContactPage() {
               </div>
             </div>
             
-            <div className="rounded-xl overflow-hidden h-64 border shadow-sm">
-              <div className="w-full h-full bg-slate-200 flex items-center justify-center text-slate-500">
-                [Carte Google Maps Intégrée]
-              </div>
+            <div className="rounded-xl overflow-hidden h-80 border shadow-2xl">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15958.973436034176!2d9.4452033!3d0.4074218!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x107f3ba9e54807d7%3A0xe545c850d533036e!2sLibreville!5e0!3m2!1sfr!2sga!4v1711234567890!5m2!1sfr!2sga" 
+                className="w-full h-full border-none"
+                allowFullScreen={true} 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
           </div>
 

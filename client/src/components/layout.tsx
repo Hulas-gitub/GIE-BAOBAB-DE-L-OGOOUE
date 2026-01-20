@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { subsidiaries } from "@/lib/data";
-import { Menu, X, ChevronDown, Phone, Mail, MapPin, User } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, Mail, MapPin, User, Facebook, Instagram, Music2, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -64,7 +64,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Logo */}
           <Link href="/">
             <a className="flex items-center gap-2">
-              <img src="/attached_assets/GIE_1768912795235.png" alt="GIE BAOBAB" className="h-16 w-auto object-contain" />
+              <img src="/attached_assets/GIE_1768913784409.png" alt="GIE BAOBAB" className="h-16 w-auto object-contain" />
               <div className="hidden lg:block leading-tight">
                 <h1 className="font-heading font-bold text-lg text-primary">GIE BAOBAB</h1>
                 <p className="text-xs text-muted-foreground tracking-widest">DE L'OGOOUE</p>
@@ -85,19 +85,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </NavigationMenuItem>
                 
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger>Nos Filiales</NavigationMenuTrigger>
+                  <NavigationMenuTrigger className="bg-transparent text-slate-900 data-[state=open]:bg-transparent">Nos Filiales</NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <div className="grid w-[600px] gap-6 p-6 md:grid-cols-2 lg:w-[800px] bg-white">
+                    <div className="grid w-[600px] gap-8 p-8 md:grid-cols-2 lg:w-[900px] bg-white rounded-2xl shadow-2xl">
                       {subsidiaries.map((sub) => (
                         <Link key={sub.id} href={`/filiale/${sub.slug}`}>
-                          <a className="group flex flex-col items-center text-center p-4 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200">
-                            <div className="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-lg p-2 group-hover:scale-105 transition-transform shadow-sm">
+                          <a className="group flex flex-col items-center text-center p-6 rounded-2xl hover:bg-slate-50 transition-all border border-slate-100 hover:border-primary/20">
+                            <div className="h-32 w-full flex items-center justify-center mb-6 bg-white rounded-xl p-4 group-hover:scale-110 transition-transform duration-500 shadow-sm">
                               <img src={sub.logo} alt={sub.name} className="max-h-full max-w-full object-contain" />
                             </div>
-                            <span className="font-heading font-bold text-slate-900 group-hover:text-primary transition-colors text-sm">
+                            <span className="font-heading font-extrabold text-slate-900 group-hover:text-primary transition-colors text-base uppercase tracking-tight">
                               {sub.name}
                             </span>
-                            <p className="text-[10px] text-muted-foreground mt-2 line-clamp-2 uppercase tracking-tighter">
+                            <p className="text-[11px] text-muted-foreground mt-3 line-clamp-2 uppercase font-semibold tracking-tighter opacity-70">
                               {sub.tagline}
                             </p>
                           </a>
@@ -221,17 +221,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {/* Brand */}
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <img src="/attached_assets/GIE_1768912795235.png" alt="GIE Logo" className="h-12 w-auto bg-white rounded p-1" />
+                <img src="/attached_assets/GIE_1768913784409.png" alt="GIE Logo" className="h-12 w-auto bg-white rounded p-1" />
                 <span className="font-heading font-bold text-xl text-white">GIE BAOBAB</span>
               </div>
               <p className="text-sm text-slate-400">
                 Un groupement dynamique au service du développement économique du Gabon à travers 5 pôles d'excellence.
               </p>
               <div className="flex gap-4">
-                {/* Social Icons Placeholder */}
-                <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-secondary hover:text-slate-900 transition-colors cursor-pointer">FB</div>
-                <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-secondary hover:text-slate-900 transition-colors cursor-pointer">LI</div>
-                <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-secondary hover:text-slate-900 transition-colors cursor-pointer">IG</div>
+                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><Facebook className="w-5 h-5" /></a>
+                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><Instagram className="w-5 h-5" /></a>
+                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><Music2 className="w-5 h-5" /></a>
+                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary hover:text-white transition-all"><MessageSquare className="w-5 h-5" /></a>
               </div>
             </div>
 

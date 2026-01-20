@@ -4,7 +4,7 @@ import { news, subsidiaries } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Search, Calendar, ArrowRight, ThumbsUp, MessageCircle, Send, User } from "lucide-react";
+import { Search, Calendar, ArrowRight, ThumbsUp, MessageCircle, Send, User, Play } from "lucide-react";
 import { Link } from "wouter";
 import { toast } from "@/hooks/use-toast";
 import LoginModal from "@/components/login-modal";
@@ -131,19 +131,30 @@ export default function NewsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredNews.map((item) => (
             <div key={item.id} className="group border rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 bg-white flex flex-col h-full border-slate-100">
-              <div className="relative h-64 overflow-hidden">
-                {/* Simulated video/HD image of African people as requested */}
-                <img 
-                  src={item.id === 1 ? "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=800" : 
-                       item.id === 2 ? "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" :
-                       "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=800"} 
-                  alt={item.title} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <Badge className="absolute top-4 right-4 bg-primary/90 text-white border-none px-3 py-1">
-                  {item.category}
-                </Badge>
-              </div>
+                <div className="relative h-72 overflow-hidden">
+                  {/* Simulated video/HD image of African people with video variation */}
+                  {item.video ? (
+                    <div className="w-full h-full bg-slate-900 flex items-center justify-center group-hover:scale-110 transition-transform duration-1000 relative">
+                      <iframe 
+                        src={item.video} 
+                        className="w-full h-full pointer-events-none opacity-80"
+                        allow="autoplay; encrypted-media"
+                      ></iframe>
+                      <div className="absolute inset-0 flex items-center justify-center bg-slate-900/40">
+                        <Play className="w-12 h-12 text-white fill-white shadow-2xl" />
+                      </div>
+                    </div>
+                  ) : (
+                    <img 
+                      src={item.image} 
+                      alt={item.title} 
+                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                    />
+                  )}
+                  <Badge className="absolute top-4 right-4 bg-primary/90 text-white border-none px-4 py-1 font-bold">
+                    {item.category}
+                  </Badge>
+                </div>
               
               <div className="p-6 flex-1 flex flex-col">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4 uppercase font-bold tracking-widest">

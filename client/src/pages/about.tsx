@@ -1,20 +1,30 @@
 import Layout from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, Users, Target, Rocket } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function AboutPage() {
   return (
     <Layout>
-      {/* Hero */}
-      <div className="bg-slate-900 text-white py-20 relative overflow-hidden">
-         {/* Abstract BG */}
-         <div className="absolute top-0 right-0 w-1/2 h-full bg-primary/20 rounded-l-full blur-3xl transform translate-x-1/3"></div>
-         
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <span className="inline-block py-1 px-3 rounded bg-secondary text-slate-900 font-bold text-xs tracking-widest mb-4">NOTRE HISTOIRE</span>
-          <h1 className="text-4xl md:text-6xl font-heading font-bold mb-6">L'Excellence au Pluriel</h1>
-          <p className="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-            Le GIE Baobab de l'Ogooué est né d'une vision ambitieuse : réunir sous une même bannière des expertises complémentaires pour offrir des solutions globales au Gabon.
+      <div className="relative h-[450px] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1600" 
+            className="w-full h-full object-cover" 
+            alt="About Banner" 
+          />
+          <div className="absolute inset-0 bg-primary/80 backdrop-blur-sm"></div>
+        </div>
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-7xl font-heading font-bold text-white mb-6 uppercase tracking-tighter"
+          >
+            À Propos de Nous
+          </motion.h1>
+          <p className="text-white/80 max-w-2xl mx-auto italic font-light text-xl leading-relaxed">
+            Un acteur majeur du développement économique au Gabon, porté par l'excellence et l'innovation.
           </p>
         </div>
       </div>

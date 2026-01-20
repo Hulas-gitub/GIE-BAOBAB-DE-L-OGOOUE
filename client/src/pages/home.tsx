@@ -89,23 +89,23 @@ export default function Home() {
             {subsidiaries.map((sub) => (
               <Link key={sub.id} href={`/filiale/${sub.slug}`}>
                 <a className="group block h-full">
-                  <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-2xl border-none bg-white">
-                    <div className="p-6 flex flex-col items-center text-center h-full">
-                      <div className="h-32 w-full flex items-center justify-center mb-6 bg-slate-50 rounded-2xl p-4 group-hover:scale-110 transition-transform duration-500">
+                  <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-2xl border-none bg-white rounded-[2rem]">
+                    <div className="p-8 flex flex-col items-center text-center h-full">
+                      <div className="h-44 w-full flex items-center justify-center mb-6 bg-slate-50 rounded-[1.5rem] p-6 group-hover:scale-110 transition-transform duration-700 shadow-inner">
                         <img 
                           src={sub.logo} 
                           alt={sub.name} 
-                          className="max-h-full max-w-full object-contain filter drop-shadow-md"
+                          className="max-h-full max-w-full object-contain filter drop-shadow-xl"
                         />
                       </div>
-                      <h3 className="text-lg font-heading font-extrabold mb-3 group-hover:text-primary transition-colors leading-tight">
+                      <h3 className="text-lg font-heading font-extrabold mb-3 group-hover:text-primary transition-colors leading-tight uppercase tracking-tighter">
                         {sub.name}
                       </h3>
-                      <p className="text-slate-500 text-xs mb-6 line-clamp-3">
-                        {sub.description}
+                      <p className="text-slate-500 text-[10px] mb-6 line-clamp-3 uppercase font-semibold tracking-widest opacity-60">
+                        {sub.tagline}
                       </p>
-                      <div className="mt-auto flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 group-hover:bg-primary group-hover:text-white transition-all">
-                        <ArrowRight className="w-5 h-5" />
+                      <div className="mt-auto flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 group-hover:bg-primary group-hover:text-white transition-all shadow-md group-hover:shadow-primary/30">
+                        <ArrowRight className="w-6 h-6" />
                       </div>
                     </div>
                   </Card>

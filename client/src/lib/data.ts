@@ -24,10 +24,10 @@ export const subsidiaries: Subsidiary[] = [
     slug: "ceveb-gabon",
     color: "var(--color-ceveb)",
     icon: Leaf,
-    logo: "/attached_assets/CEVEB_GABON_1768912795234.png",
+    logo: "/attached_assets/CEVEB_GABON_1768913784412.png",
     description: "Expert en entretien et aménagement d'espaces verts pour professionnels et particuliers.",
     tagline: "Un Monde Réel pour Vous",
-    heroImage: "https://images.unsplash.com/photo-1592150621344-c7923075a0b7?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=1600",
     services: ["Entretien d'espaces verts", "Aménagement paysager", "Élagage et abattage", "Systèmes d'arrosage", "Traitements phytosanitaires"],
     features: ["Équipe qualifiée", "Matériel professionnel", "Respect de l'environnement", "Intervention rapide"],
     stats: [{ label: "Jardins entretenus", value: "150+" }, { label: "Clients satisfaits", value: "98%" }]
@@ -39,7 +39,7 @@ export const subsidiaries: Subsidiary[] = [
     slug: "sci-triomphal",
     color: "var(--color-sci)",
     icon: Building2,
-    logo: "/attached_assets/SCI_TRIONPHAL_1768912795236.png",
+    logo: "/attached_assets/SCI_TRIONPHAL_1768913784410.png",
     description: "Votre partenaire de confiance pour tous vos projets immobiliers et fonciers.",
     tagline: "L'immobilier d'exception",
     heroImage: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=1600",
@@ -54,10 +54,10 @@ export const subsidiaries: Subsidiary[] = [
     slug: "ca-service",
     color: "var(--color-ca)",
     icon: Car,
-    logo: "/attached_assets/SERVICE_GLOBAL_1768912795237.png",
+    logo: "/attached_assets/SERVICE_GLOBAL_1768913784411.png",
     description: "Solutions complètes de mobilité : vente, location et entretien automobile.",
     tagline: "La route en toute sérénité",
-    heroImage: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1517524008436-bbdb53c54436?auto=format&fit=crop&q=80&w=1600",
     services: ["Location de véhicules", "Vente de véhicules neufs/occasion", "Lavage auto professionnel", "Entretien rapide", "Gestion de flotte"],
     features: ["Véhicules récents", "Assurance tous risques", "Service 24/7", "Prix compétitifs"],
     stats: [{ label: "Véhicules en parc", value: "120" }, { label: "Locations/mois", value: "450" }]
@@ -69,10 +69,10 @@ export const subsidiaries: Subsidiary[] = [
     slug: "ava-production",
     color: "var(--color-ava)",
     icon: PartyPopper,
-    logo: "/attached_assets/AVA_PRODUCTION_1768912795233.png",
+    logo: "/attached_assets/AVA_PRODUCTION_1768913784412.png",
     description: "Créateur d'événements inoubliables : audiovisuel, logistique et traiteur.",
     tagline: "Sublimer vos moments",
-    heroImage: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&q=80&w=1600",
     services: ["Sonorisation et Éclairage", "Location de tentes/chapiteaux", "Service Traiteur", "Décoration événementielle", "Organisation complète"],
     features: ["Matériel haut de gamme", "Chefs expérimentés", "Scénographie sur mesure", "Coordination J-J"],
     stats: [{ label: "Événements réussis", value: "300+" }, { label: "Invités servis", value: "10k+" }]
@@ -84,10 +84,10 @@ export const subsidiaries: Subsidiary[] = [
     slug: "fea-alimentation",
     color: "var(--color-fea)",
     icon: Wheat,
-    logo: "/attached_assets/FEA_ALIMENTATION_1768912795234.png",
+    logo: "/attached_assets/FEA_ALIMENTATION_1768913784413.png",
     description: "Production agroalimentaire locale de qualité : élevage, agriculture et aviculture.",
     tagline: "Mon alimentation, c'est mon panier",
-    heroImage: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1595196112051-956658810758?auto=format&fit=crop&q=80&w=1600",
     services: ["Production avicole", "Agriculture maraîchère", "Élevage porcin", "Distribution en gros", "Vente directe"],
     features: ["Produits frais", "Circuit court", "Bio responsable", "Traçabilité garantie"],
     stats: [{ label: "Tonnes produites", value: "50T" }, { label: "Points de vente", value: "15" }]
@@ -125,26 +125,44 @@ export const testimonials = [
 export const news = [
   {
     id: 1,
-    title: "Inauguration du nouveau siège",
+    title: "Inauguration du nouveau siège du GIE",
     date: "15 Jan 2026",
     category: "Institutionnel",
-    excerpt: "Le GIE Baobab de l'Ogooué est fier d'annoncer l'ouverture de ses nouveaux bureaux à Libreville.",
-    image: "/attached_assets/stock_images/professional_busines_887c9534.jpg"
+    excerpt: "Le GIE Baobab de l'Ogooué ouvre ses portes à Libreville pour centraliser ses 5 pôles d'excellence.",
+    image: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=800",
+    video: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
     id: 2,
-    title: "Nouvelle flotte de véhicules SUV",
+    title: "SCI Triomphal : Livraison de la Résidence Or",
     date: "10 Jan 2026",
-    category: "CA-SERVICE",
-    excerpt: "CA-Service renforce sa flotte avec 20 nouveaux SUV Toyota pour mieux vous servir sur les routes de l'intérieur.",
-    image: "/attached_assets/stock_images/fleet_of_modern_rent_93de61c7.jpg"
+    category: "SCI TRIOMPHAL",
+    excerpt: "Une nouvelle étape franchie pour l'immobilier de luxe au Gabon avec la livraison de 20 appartements.",
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: 3,
-    title: "Promotion Espaces Verts",
+    title: "AVA Prod : Logistique du Sommet Régional",
     date: "05 Jan 2026",
-    category: "CEVEB",
-    excerpt: "-20% sur tous les contrats d'entretien annuels signés avant la fin du mois.",
-    image: "/attached_assets/stock_images/beautiful_landscaped_5e797217.jpg"
+    category: "AVA PROD",
+    excerpt: "Retour en images sur la réussite audiovisuelle et logistique du sommet de l'Ogooué.",
+    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=800",
+    video: "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    id: 4,
+    title: "FEA Alim : Lancement de la récolte bio",
+    date: "01 Jan 2026",
+    category: "FEA ALIM",
+    excerpt: "Nos fermes produisent désormais plus de 10 tonnes de produits maraîchers bio par mois.",
+    image: "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&q=80&w=800"
+  },
+  {
+    id: 5,
+    title: "CA-Service : Extension de la flotte 4x4",
+    date: "25 Dec 2025",
+    category: "CA-SERVICE",
+    excerpt: "Pour vos déplacements sur pistes, nous accueillons 15 nouveaux Land Cruiser dernière génération.",
+    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=800"
   }
 ];

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { subsidiaries } from "@/lib/data";
-import { Menu, X, ChevronDown, Phone, Mail, MapPin } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, Mail, MapPin, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
@@ -14,12 +14,15 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
-import QuoteModal from "@/components/quote-modal";
+import QuoteModal from "./quote-modal";
+import LoginModal from "@/components/login-modal";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -84,26 +87,23 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <NavigationMenuItem>
                   <NavigationMenuTrigger>Nos Filiales</NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                    <div className="grid w-[600px] gap-6 p-6 md:grid-cols-2 lg:w-[800px] bg-white">
                       {subsidiaries.map((sub) => (
-                        <li key={sub.id}>
-                          <Link href={`/filiale/${sub.slug}`}>
-                            <a
-                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                              style={{ borderLeft: `3px solid ${sub.color}` }}
-                            >
-                              <div className="text-sm font-medium leading-none flex items-center gap-2">
-                                <sub.icon className="h-4 w-4" style={{ color: sub.color }} />
-                                {sub.shortName}
-                              </div>
-                              <p className="line-clamp-2 text-xs leading-snug text-muted-foreground mt-1">
-                                {sub.description}
-                              </p>
-                            </a>
-                          </Link>
-                        </li>
+                        <Link key={sub.id} href={`/filiale/${sub.slug}`}>
+                          <a className="group flex flex-col items-center text-center p-4 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-200">
+                            <div className="h-24 w-full flex items-center justify-center mb-4 bg-white rounded-lg p-2 group-hover:scale-105 transition-transform shadow-sm">
+                              <img src={sub.logo} alt={sub.name} className="max-h-full max-w-full object-contain" />
+                            </div>
+                            <span className="font-heading font-bold text-slate-900 group-hover:text-primary transition-colors text-sm">
+                              {sub.name}
+                            </span>
+                            <p className="text-[10px] text-muted-foreground mt-2 line-clamp-2 uppercase tracking-tighter">
+                              {sub.tagline}
+                            </p>
+                          </a>
+                        </Link>
                       ))}
-                    </ul>
+                    </div>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
 
@@ -135,9 +135,25 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* CTA & Mobile Menu */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            {isLoggedIn ? (
+              <div className="flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
+                <User className="h-4 w-4" /> Membre
+              </div>
+            ) : (
+              <Button 
+                variant="outline"
+                size="sm"
+                onClick={() => setIsLoginOpen(true)}
+                className="hidden md:flex border-primary text-primary hover:bg-primary/5 font-semibold"
+              >
+                Accès
+              </Button>
+            )}
+
             <Button 
               onClick={() => setIsQuoteOpen(true)}
+              size="sm"
               className="hidden md:flex bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold"
             >
               Demander un devis
@@ -268,8 +284,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Quote Modal */}
+      {/* Modals */}
       <QuoteModal open={isQuoteOpen} onOpenChange={setIsQuoteOpen} />
+      <LoginModal open={isLoginOpen} onOpenChange={setIsLoginOpen} onSuccess={() => setIsLoggedIn(true)} />
     </div>
   );
 }

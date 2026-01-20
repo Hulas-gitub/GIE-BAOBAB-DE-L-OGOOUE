@@ -40,46 +40,35 @@ export default function Home() {
       <section className="py-20 bg-slate-50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-slate-900 mb-4">Nos 5 Pôles d'Excellence</h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              Le GIE Baobab de l'Ogooué fédère cinq entreprises spécialisées pour répondre à tous vos besoins avec professionnalisme.
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-slate-900 mb-4 uppercase tracking-tighter">Nos 5 Pôles d'Excellence</h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto italic">
+              Le GIE Baobab de l'Ogooué fédère cinq entreprises stratégiques au Gabon.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {subsidiaries.map((sub) => (
               <Link key={sub.id} href={`/filiale/${sub.slug}`}>
                 <a className="group block h-full">
-                  <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-xl border-t-4" style={{ borderTopColor: sub.color }}>
-                    <div className="relative h-48 overflow-hidden">
-                      <div className="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent transition-colors z-10" />
-                      <img 
-                        src={sub.heroImage} 
-                        alt={sub.name} 
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                      />
-                      <div className="absolute top-4 right-4 bg-white p-2 rounded-full shadow-lg z-20">
-                        <sub.icon className="w-6 h-6" style={{ color: sub.color }} />
+                  <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-2xl border-none bg-white">
+                    <div className="p-6 flex flex-col items-center text-center h-full">
+                      <div className="h-32 w-full flex items-center justify-center mb-6 bg-slate-50 rounded-2xl p-4 group-hover:scale-110 transition-transform duration-500">
+                        <img 
+                          src={sub.logo} 
+                          alt={sub.name} 
+                          className="max-h-full max-w-full object-contain filter drop-shadow-md"
+                        />
                       </div>
-                    </div>
-                    <CardContent className="p-6">
-                      <h3 className="text-xl font-heading font-bold mb-2 group-hover:text-primary transition-colors">
+                      <h3 className="text-lg font-heading font-extrabold mb-3 group-hover:text-primary transition-colors leading-tight">
                         {sub.name}
                       </h3>
-                      <p className="text-slate-600 mb-4 line-clamp-2">
+                      <p className="text-slate-500 text-xs mb-6 line-clamp-3">
                         {sub.description}
                       </p>
-                      <div className="flex flex-wrap gap-2 mb-6">
-                        {sub.services.slice(0, 3).map((service, i) => (
-                          <span key={i} className="text-xs px-2 py-1 bg-slate-100 rounded text-slate-600">
-                            {service}
-                          </span>
-                        ))}
+                      <div className="mt-auto flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 group-hover:bg-primary group-hover:text-white transition-all">
+                        <ArrowRight className="w-5 h-5" />
                       </div>
-                      <div className="flex items-center text-sm font-semibold mt-auto" style={{ color: sub.color }}>
-                        Découvrir <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                      </div>
-                    </CardContent>
+                    </div>
                   </Card>
                 </a>
               </Link>

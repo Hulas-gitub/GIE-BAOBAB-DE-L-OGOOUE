@@ -67,10 +67,24 @@ export default function PortfolioPage() {
 
   return (
     <Layout>
-      <div className="bg-slate-900 text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4">Nos Réalisations</h1>
-          <p className="text-lg text-slate-300 max-w-2xl mx-auto">
+      <div className="relative h-[400px] flex items-center justify-center overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1600" 
+            className="w-full h-full object-cover" 
+            alt="Portfolio Banner" 
+          />
+          <div className="absolute inset-0 bg-primary/40 backdrop-blur-[1px]"></div>
+        </div>
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <motion.h1 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-6xl font-heading font-bold text-white mb-4 uppercase tracking-tighter drop-shadow-lg"
+          >
+            Nos Réalisations
+          </motion.h1>
+          <p className="text-white/95 max-w-2xl mx-auto italic font-medium text-lg drop-shadow">
             Découvrez comment nous transformons les projets de nos clients en succès concrets.
           </p>
         </div>

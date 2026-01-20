@@ -284,7 +284,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-            <p>&copy; {new Date().getFullYear()} GIE BAOBAB DE L'OGOOUE. Tous droits réservés.</p>
+            <div className="text-center md:text-left">
+              <p>&copy; {new Date().getFullYear()} GIE BAOBAB DE L'OGOOUE. Tous droits réservés.</p>
+              <p className="mt-1 text-[10px] opacity-50 uppercase tracking-widest font-bold text-primary italic">DESIGN réalisé par DJYEMBI HULAS BRILYS</p>
+            </div>
             <div className="flex gap-6">
               <a href="#" className="hover:text-slate-300">Mentions Légales</a>
               <a href="#" className="hover:text-slate-300">Confidentialité</a>

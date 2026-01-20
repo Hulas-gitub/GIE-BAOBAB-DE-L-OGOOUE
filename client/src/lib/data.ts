@@ -87,7 +87,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/FEA_ALIMENTATION_1768913784413.png",
     description: "Production agroalimentaire locale de qualité : élevage, agriculture et aviculture.",
     tagline: "Mon alimentation, c'est mon panier",
-    heroImage: "https://images.unsplash.com/photo-1516383274235-5f42d6c6426d?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&q=80&w=1600",
     services: ["Production avicole", "Agriculture maraîchère", "Élevage porcin", "Distribution en gros", "Vente directe"],
     features: ["Produits frais", "Circuit court", "Bio responsable", "Traçabilité garantie"],
     stats: [{ label: "Tonnes produites", value: "50T" }, { label: "Points de vente", value: "15" }]
@@ -129,7 +129,7 @@ export const news = [
     date: "15 Jan 2026",
     category: "Institutionnel",
     excerpt: "Le GIE Baobab de l'Ogooué ouvre ses portes à Libreville pour centraliser ses 5 pôles d'excellence.",
-    image: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800",
     video: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
@@ -138,7 +138,7 @@ export const news = [
     date: "10 Jan 2026",
     category: "SCI TRIOMPHAL",
     excerpt: "Une nouvelle étape franchie pour l'immobilier de luxe au Gabon avec la livraison de 20 appartements.",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800"
+    image: "https://images.unsplash.com/photo-1600585154340-be6199f7d009?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: 3,
@@ -146,7 +146,7 @@ export const news = [
     date: "05 Jan 2026",
     category: "AVA PROD",
     excerpt: "Retour en images sur la réussite audiovisuelle et logistique du sommet de l'Ogooué.",
-    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=800",
     video: "https://www.youtube.com/embed/dQw4w9WgXcQ"
   },
   {
@@ -155,7 +155,7 @@ export const news = [
     date: "01 Jan 2026",
     category: "FEA ALIM",
     excerpt: "Nos fermes produisent désormais plus de 10 tonnes de produits maraîchers bio par mois.",
-    image: "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&q=80&w=800"
+    image: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=800"
   },
   {
     id: 5,
@@ -163,6 +163,6 @@ export const news = [
     date: "25 Dec 2025",
     category: "CA-SERVICE",
     excerpt: "Pour vos déplacements sur pistes, nous accueillons 15 nouveaux Land Cruiser dernière génération.",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=800"
+    image: "https://images.unsplash.com/photo-1562141961-b5d1855d7591?auto=format&fit=crop&q=80&w=800"
   }
 ];

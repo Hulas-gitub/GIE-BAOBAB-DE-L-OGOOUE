@@ -81,21 +81,21 @@ export default function NewsPage() {
       <div className="relative h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1491336477066-31156b5e4f35?auto=format&fit=crop&q=80&w=1600" 
+            src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&q=80&w=1600" 
             className="w-full h-full object-cover" 
             alt="News Banner" 
           />
-          <div className="absolute inset-0 bg-primary/70 backdrop-blur-sm"></div>
+          <div className="absolute inset-0 bg-primary/40 backdrop-blur-[1px]"></div>
         </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-heading font-bold text-white mb-6"
+            className="text-4xl md:text-6xl font-heading font-bold text-white mb-6 uppercase tracking-tighter drop-shadow-lg"
           >
             Actualités
           </motion.h1>
-          <p className="text-white/80 max-w-2xl mx-auto italic font-light text-lg">
+          <p className="text-white/95 max-w-2xl mx-auto italic font-medium text-lg drop-shadow">
             Restez au cœur de l'excellence du GIE Baobab de l'Ogooué à travers nos récits et réalisations.
           </p>
         </div>

@@ -13,7 +13,7 @@ export default function AboutPage() {
             className="w-full h-full object-cover" 
             alt="About Banner" 
           />
-          <div className="absolute inset-0 bg-primary/80 backdrop-blur-sm"></div>
+          <div className="absolute inset-0 bg-primary/40 backdrop-blur-[1px]"></div>
         </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.h1 

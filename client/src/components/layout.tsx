@@ -87,19 +87,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <NavigationMenuItem>
                   <NavigationMenuTrigger className="bg-transparent text-slate-900 data-[state=open]:bg-transparent">Nos Filiales</NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <div className="grid w-[600px] gap-8 p-8 md:grid-cols-2 lg:w-[900px] bg-white rounded-2xl shadow-2xl">
+                    <div className="grid w-[400px] gap-2 p-4 md:grid-cols-1 lg:w-[500px] bg-white rounded-xl shadow-2xl">
                       {subsidiaries.map((sub) => (
                         <Link key={sub.id} href={`/filiale/${sub.slug}`}>
-                          <a className="group flex flex-col items-center text-center p-6 rounded-2xl hover:bg-slate-50 transition-all border border-slate-100 hover:border-primary/20">
-                            <div className="h-32 w-full flex items-center justify-center mb-6 bg-white rounded-xl p-4 group-hover:scale-110 transition-transform duration-500 shadow-sm">
+                          <a className="group flex items-center gap-4 p-3 rounded-lg hover:bg-slate-50 transition-all border border-transparent hover:border-slate-100">
+                            <div className="h-12 w-16 flex items-center justify-center shrink-0 bg-white rounded shadow-sm p-1 group-hover:scale-105 transition-transform">
                               <img src={sub.logo} alt={sub.name} className="max-h-full max-w-full object-contain" />
                             </div>
-                            <span className="font-heading font-extrabold text-slate-900 group-hover:text-primary transition-colors text-base uppercase tracking-tight">
-                              {sub.name}
-                            </span>
-                            <p className="text-[11px] text-muted-foreground mt-3 line-clamp-2 uppercase font-semibold tracking-tighter opacity-70">
-                              {sub.tagline}
-                            </p>
+                            <div className="flex flex-col">
+                              <span className="font-heading font-bold text-slate-900 group-hover:text-primary transition-colors text-sm uppercase tracking-tight">
+                                {sub.name}
+                              </span>
+                              <p className="text-[10px] text-muted-foreground line-clamp-1 uppercase font-semibold tracking-tighter opacity-60">
+                                {sub.tagline}
+                              </p>
+                            </div>
                           </a>
                         </Link>
                       ))}

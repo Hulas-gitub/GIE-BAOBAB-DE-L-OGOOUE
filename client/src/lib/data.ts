@@ -27,7 +27,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/CEVEB_GABON_1768913784412.png",
     description: "Expert en entretien et aménagement d'espaces verts pour professionnels et particuliers.",
     tagline: "Un Monde Réel pour Vous",
-    heroImage: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1558905734-b83d442a1b41?auto=format&fit=crop&q=80&w=1600",
     services: ["Entretien d'espaces verts", "Aménagement paysager", "Élagage et abattage", "Systèmes d'arrosage", "Traitements phytosanitaires"],
     features: ["Équipe qualifiée", "Matériel professionnel", "Respect de l'environnement", "Intervention rapide"],
     stats: [{ label: "Jardins entretenus", value: "150+" }, { label: "Clients satisfaits", value: "98%" }]
@@ -42,7 +42,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/SCI_TRIONPHAL_1768913784410.png",
     description: "Votre partenaire de confiance pour tous vos projets immobiliers et fonciers.",
     tagline: "L'immobilier d'exception",
-    heroImage: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1600585154340-be6199f7d009?auto=format&fit=crop&q=80&w=1600",
     services: ["Achat et Vente", "Location et Gérance", "Promotion immobilière", "Conseil en investissement", "Gestion de syndic"],
     features: ["Portefeuille exclusif", "Accompagnement juridique", "Transparence totale", "Visites virtuelles"],
     stats: [{ label: "Biens gérés", value: "500+" }, { label: "Ventes réalisées", value: "200+" }]
@@ -55,9 +55,9 @@ export const subsidiaries: Subsidiary[] = [
     color: "var(--color-ca)",
     icon: Car,
     logo: "/attached_assets/SERVICE_GLOBAL_1768913784411.png",
-    description: "Solutions complètes de mobilité : vente, location et entretien automobile.",
+    description: "Solutions complètes de mobility : vente, location et entretien automobile.",
     tagline: "La route en toute sérénité",
-    heroImage: "https://images.unsplash.com/photo-1517524008436-bbdb53c54436?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=1600",
     services: ["Location de véhicules", "Vente de véhicules neufs/occasion", "Lavage auto professionnel", "Entretien rapide", "Gestion de flotte"],
     features: ["Véhicules récents", "Assurance tous risques", "Service 24/7", "Prix compétitifs"],
     stats: [{ label: "Véhicules en parc", value: "120" }, { label: "Locations/mois", value: "450" }]
@@ -72,7 +72,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/AVA_PRODUCTION_1768913784412.png",
     description: "Créateur d'événements inoubliables : audiovisuel, logistique et traiteur.",
     tagline: "Sublimer vos moments",
-    heroImage: "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1600",
     services: ["Sonorisation et Éclairage", "Location de tentes/chapiteaux", "Service Traiteur", "Décoration événementielle", "Organisation complète"],
     features: ["Matériel haut de gamme", "Chefs expérimentés", "Scénographie sur mesure", "Coordination J-J"],
     stats: [{ label: "Événements réussis", value: "300+" }, { label: "Invités servis", value: "10k+" }]
@@ -87,7 +87,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/FEA_ALIMENTATION_1768913784413.png",
     description: "Production agroalimentaire locale de qualité : élevage, agriculture et aviculture.",
     tagline: "Mon alimentation, c'est mon panier",
-    heroImage: "https://images.unsplash.com/photo-1595196112051-956658810758?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1516383274235-5f42d6c6426d?auto=format&fit=crop&q=80&w=1600",
     services: ["Production avicole", "Agriculture maraîchère", "Élevage porcin", "Distribution en gros", "Vente directe"],
     features: ["Produits frais", "Circuit court", "Bio responsable", "Traçabilité garantie"],
     stats: [{ label: "Tonnes produites", value: "50T" }, { label: "Points de vente", value: "15" }]

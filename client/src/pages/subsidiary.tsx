@@ -31,65 +31,42 @@ export default function SubsidiaryPage() {
 
   return (
     <Layout>
-      {/* Banner Hero */}
-      <div className="relative h-[400px] md:h-[500px] overflow-hidden bg-slate-900">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${sub.heroImage})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent" />
+      {/* Hero Banner with HD African People */}
+      <div className="relative h-[500px] flex items-center justify-center overflow-hidden">
+        <motion.div 
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 10 }}
+          className="absolute inset-0 z-0"
+        >
+          <img 
+            src={sub.id === 'ceveb' ? "https://images.unsplash.com/photo-1558905734-b83d442a1b41?auto=format&fit=crop&q=80&w=1600" : 
+                 sub.id === 'sci' ? "https://images.unsplash.com/photo-1600585154340-be6199f7d009?auto=format&fit=crop&q=80&w=1600" :
+                 sub.id === 'ca' ? "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=1600" :
+                 sub.id === 'ava' ? "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1600" :
+                 "https://images.unsplash.com/photo-1516383274235-5f42d6c6426d?auto=format&fit=crop&q=80&w=1600"}
+            className="w-full h-full object-cover" 
+            alt={sub.name} 
+          />
+          <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]"></div>
+        </motion.div>
         
-        <div className="relative container mx-auto px-4 h-full flex items-center">
-          <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="flex items-center gap-4 mb-6"
-            >
-              <div className="bg-white p-2 rounded-lg">
-                <img src={sub.logo} alt={sub.name} className="h-12 w-auto object-contain" />
-              </div>
-              <span className="text-white/80 text-lg tracking-widest font-light border-l border-white/30 pl-4">
-                FILIALE DU GIE BAOBAB
-              </span>
-            </motion.div>
-            
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="text-4xl md:text-6xl font-heading font-bold text-white mb-4"
-            >
+        <div className="container mx-auto px-4 relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col items-center"
+          >
+            <div className="h-40 w-40 bg-white rounded-[2rem] p-6 shadow-2xl mb-8 group hover:rotate-6 transition-transform">
+              <img src={sub.logo} alt={sub.name} className="w-full h-full object-contain" />
+            </div>
+            <h1 className="text-4xl md:text-7xl font-heading font-bold text-white mb-6 uppercase tracking-tighter drop-shadow-lg">
               {sub.name}
-            </motion.h1>
-            
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-xl md:text-2xl font-light text-white/90 mb-8 max-w-2xl"
-              style={{ color: sub.color }}
-            >
+            </h1>
+            <p className="text-white/90 max-w-2xl mx-auto italic font-light text-xl md:text-2xl leading-relaxed">
               {sub.tagline}
-            </motion.p>
-            
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-            >
-              <Button 
-                size="lg" 
-                onClick={() => setIsQuoteOpen(true)}
-                className="text-lg px-8 border-none text-white hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: sub.color }}
-              >
-                Demander un devis
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </motion.div>
-          </div>
+            </p>
+          </motion.div>
         </div>
       </div>
 

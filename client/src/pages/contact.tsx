@@ -12,20 +12,20 @@ export default function ContactPage() {
         <div className="absolute inset-0 z-0">
           <img 
             src="https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&q=80&w=1600" 
-            className="w-full h-full object-cover" 
+            className="w-full h-full object-cover opacity-90" 
             alt="Contact Banner" 
           />
-          <div className="absolute inset-0 bg-primary/80 backdrop-blur-sm"></div>
+          <div className="absolute inset-0 bg-primary/40 backdrop-blur-[1px]"></div>
         </div>
         <div className="container mx-auto px-4 relative z-10 text-center">
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-heading font-bold text-white mb-4 uppercase tracking-tighter"
+            className="text-4xl md:text-6xl font-heading font-bold text-white mb-4 uppercase tracking-tighter drop-shadow-lg"
           >
             Contactez-nous
           </motion.h1>
-          <p className="text-white/80 max-w-2xl mx-auto italic font-light text-lg">
+          <p className="text-white/95 max-w-2xl mx-auto italic font-medium text-lg drop-shadow">
             Une question ? Un projet ? Notre équipe est à votre écoute pour vous répondre dans les plus brefs délais.
           </p>
         </div>

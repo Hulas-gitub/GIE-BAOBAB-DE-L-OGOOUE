@@ -1,0 +1,275 @@
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "wouter";
+import { subsidiaries } from "@/lib/data";
+import { Menu, X, ChevronDown, Phone, Mail, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+import { cn } from "@/lib/utils";
+import QuoteModal from "@/components/quote-modal";
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  const [location] = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen flex flex-col font-sans">
+      {/* Top Bar */}
+      <div className="bg-primary text-primary-foreground py-2 text-xs md:text-sm hidden md:block">
+        <div className="container mx-auto px-4 flex justify-between items-center">
+          <div className="flex items-center gap-6">
+            <span className="flex items-center gap-2">
+              <Phone className="h-4 w-4" /> +241 01 23 45 67
+            </span>
+            <span className="flex items-center gap-2">
+              <Mail className="h-4 w-4" /> contact@gie-baobab.com
+            </span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-2">
+              <MapPin className="h-4 w-4" /> Libreville, Gabon
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Navbar */}
+      <header
+        className={cn(
+          "sticky top-0 z-50 w-full transition-all duration-300 border-b border-transparent",
+          scrolled ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm border-border" : "bg-white"
+        )}
+      >
+        <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+          {/* Logo */}
+          <Link href="/">
+            <a className="flex items-center gap-2">
+              <img src="/attached_assets/GIE_1768911375607.png" alt="GIE BAOBAB" className="h-16 w-auto object-contain" />
+              <div className="hidden lg:block leading-tight">
+                <h1 className="font-heading font-bold text-lg text-primary">GIE BAOBAB</h1>
+                <p className="text-xs text-muted-foreground tracking-widest">DE L'OGOOUE</p>
+              </div>
+            </a>
+          </Link>
+
+          {/* Desktop Nav */}
+          <div className="hidden md:block">
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <Link href="/">
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      Accueil
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+                
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>Nos Filiales</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                      {subsidiaries.map((sub) => (
+                        <li key={sub.id}>
+                          <Link href={`/filiale/${sub.slug}`}>
+                            <a
+                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                              style={{ borderLeft: `3px solid ${sub.color}` }}
+                            >
+                              <div className="text-sm font-medium leading-none flex items-center gap-2">
+                                <sub.icon className="h-4 w-4" style={{ color: sub.color }} />
+                                {sub.shortName}
+                              </div>
+                              <p className="line-clamp-2 text-xs leading-snug text-muted-foreground mt-1">
+                                {sub.description}
+                              </p>
+                            </a>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <Link href="/a-propos">
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      À Propos
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <Link href="/actualites">
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      Actualités
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <Link href="/contact">
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      Contact
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
+
+          {/* CTA & Mobile Menu */}
+          <div className="flex items-center gap-4">
+            <Button 
+              onClick={() => setIsQuoteOpen(true)}
+              className="hidden md:flex bg-secondary text-secondary-foreground hover:bg-secondary/90 font-semibold"
+            >
+              Demander un devis
+            </Button>
+
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+                <nav className="flex flex-col gap-4 mt-8">
+                  <Link href="/">
+                    <a className="text-lg font-medium hover:text-primary transition-colors">Accueil</a>
+                  </Link>
+                  <div className="flex flex-col gap-2">
+                    <span className="text-lg font-medium text-muted-foreground">Nos Filiales</span>
+                    {subsidiaries.map((sub) => (
+                      <Link key={sub.id} href={`/filiale/${sub.slug}`}>
+                        <a className="pl-4 py-2 border-l-2 text-sm hover:bg-accent rounded-r-md transition-all flex items-center gap-2" style={{ borderColor: sub.color }}>
+                          <sub.icon className="h-4 w-4" />
+                          {sub.shortName}
+                        </a>
+                      </Link>
+                    ))}
+                  </div>
+                  <Link href="/a-propos">
+                    <a className="text-lg font-medium hover:text-primary transition-colors">À Propos</a>
+                  </Link>
+                  <Link href="/actualites">
+                    <a className="text-lg font-medium hover:text-primary transition-colors">Actualités</a>
+                  </Link>
+                  <Link href="/contact">
+                    <a className="text-lg font-medium hover:text-primary transition-colors">Contact</a>
+                  </Link>
+                  <Button onClick={() => setIsQuoteOpen(true)} className="mt-4 w-full bg-secondary text-secondary-foreground">
+                    Demander un devis
+                  </Button>
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1">
+        {children}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-slate-900 text-slate-200 pt-16 pb-8">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            
+            {/* Brand */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <img src="/attached_assets/GIE_1768911375607.png" alt="GIE Logo" className="h-12 w-auto bg-white rounded p-1" />
+                <span className="font-heading font-bold text-xl text-white">GIE BAOBAB</span>
+              </div>
+              <p className="text-sm text-slate-400">
+                Un groupement dynamique au service du développement économique du Gabon à travers 5 pôles d'excellence.
+              </p>
+              <div className="flex gap-4">
+                {/* Social Icons Placeholder */}
+                <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-secondary hover:text-slate-900 transition-colors cursor-pointer">FB</div>
+                <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-secondary hover:text-slate-900 transition-colors cursor-pointer">LI</div>
+                <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-secondary hover:text-slate-900 transition-colors cursor-pointer">IG</div>
+              </div>
+            </div>
+
+            {/* Links */}
+            <div>
+              <h3 className="font-heading font-semibold text-white mb-6">Liens Rapides</h3>
+              <ul className="space-y-3 text-sm">
+                <li><Link href="/"><a className="hover:text-secondary transition-colors">Accueil</a></Link></li>
+                <li><Link href="/a-propos"><a className="hover:text-secondary transition-colors">À Propos</a></Link></li>
+                <li><Link href="/actualites"><a className="hover:text-secondary transition-colors">Actualités</a></Link></li>
+                <li><Link href="/portfolio"><a className="hover:text-secondary transition-colors">Réalisations</a></Link></li>
+                <li><Link href="/contact"><a className="hover:text-secondary transition-colors">Contact</a></Link></li>
+              </ul>
+            </div>
+
+            {/* Filiales */}
+            <div>
+              <h3 className="font-heading font-semibold text-white mb-6">Nos Filiales</h3>
+              <ul className="space-y-3 text-sm">
+                {subsidiaries.map(sub => (
+                  <li key={sub.id}>
+                    <Link href={`/filiale/${sub.slug}`}>
+                      <a className="hover:text-white transition-colors flex items-center gap-2 group">
+                        <span className="w-1.5 h-1.5 rounded-full group-hover:scale-150 transition-transform" style={{ backgroundColor: sub.color }}></span>
+                        {sub.shortName}
+                      </a>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Newsletter */}
+            <div>
+              <h3 className="font-heading font-semibold text-white mb-6">Newsletter</h3>
+              <p className="text-sm text-slate-400 mb-4">Restez informé de nos activités et promotions.</p>
+              <form className="flex flex-col gap-2">
+                <input 
+                  type="email" 
+                  placeholder="Votre email" 
+                  className="bg-slate-800 border-none rounded px-4 py-2 text-sm focus:ring-1 focus:ring-secondary"
+                />
+                <Button className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90">
+                  S'abonner
+                </Button>
+              </form>
+            </div>
+          </div>
+
+          <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <p>&copy; {new Date().getFullYear()} GIE BAOBAB DE L'OGOOUE. Tous droits réservés.</p>
+            <div className="flex gap-6">
+              <a href="#" className="hover:text-slate-300">Mentions Légales</a>
+              <a href="#" className="hover:text-slate-300">Confidentialité</a>
+              <a href="#" className="hover:text-slate-300">CGU</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Quote Modal */}
+      <QuoteModal open={isQuoteOpen} onOpenChange={setIsQuoteOpen} />
+    </div>
+  );
+}

@@ -5,9 +5,11 @@ import { Link } from "wouter";
 import { ChevronRight, ArrowRight } from "lucide-react";
 import { subsidiaries } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import QuoteModal from "./quote-modal";
 
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
+  const [isQuoteOpen, setIsQuoteOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -95,7 +97,12 @@ export default function HeroSlider() {
                   </Button>
                 </Link>
                 {slides[current].id !== "gie-main" && (
-                  <Button size="lg" variant="outline" className="text-lg px-8 text-white border-white hover:bg-white/10">
+                  <Button 
+                    size="lg" 
+                    variant="outline" 
+                    className="text-lg px-8 text-white border-white hover:bg-white/10"
+                    onClick={() => setIsQuoteOpen(true)}
+                  >
                     Devis gratuit
                   </Button>
                 )}
@@ -119,6 +126,12 @@ export default function HeroSlider() {
           />
         ))}
       </div>
+
+      <QuoteModal 
+        open={isQuoteOpen} 
+        onOpenChange={setIsQuoteOpen} 
+        defaultFiliale={slides[current].id !== "gie-main" ? slides[current].title : ""} 
+      />
     </div>
   );
 }

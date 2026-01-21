@@ -246,16 +246,27 @@ export default function QuoteModal({ open, onOpenChange, defaultFiliale }: Quote
                 
                 <FormField
                   control={form.control}
-                  name="date"
+                  name="details"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>
-                        {selectedFiliale.includes("AVA") ? "Date de l'événement" : 
-                         selectedFiliale.includes("CA") ? "Date de début" : "Date souhaitée"}
-                      </FormLabel>
-                      <FormControl>
-                        <Input type="date" {...field} />
-                      </FormControl>
+                      <FormLabel>Service souhaité</FormLabel>
+                      <Select 
+                        onValueChange={field.onChange} 
+                        value={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Choisir un service" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {currentFiliale?.services.map((service, idx) => (
+                            <SelectItem key={idx} value={service}>
+                              {service}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -266,9 +277,13 @@ export default function QuoteModal({ open, onOpenChange, defaultFiliale }: Quote
                   name="budget"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Budget estimé (FCFA)</FormLabel>
+                      <FormLabel>Description complémentaire (facultatif)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="Ex: 500000" {...field} />
+                        <Textarea 
+                          placeholder="Dites-nous en plus sur vos besoins spécifiques..." 
+                          className="min-h-[80px]"
+                          {...field} 
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -277,16 +292,15 @@ export default function QuoteModal({ open, onOpenChange, defaultFiliale }: Quote
 
                 <FormField
                   control={form.control}
-                  name="details"
+                  name="date"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Description détaillée du besoin</FormLabel>
+                      <FormLabel>
+                        {selectedFiliale.includes("AVA") ? "Date de l'événement" : 
+                         selectedFiliale.includes("CA") ? "Date de début" : "Date souhaitée"}
+                      </FormLabel>
                       <FormControl>
-                        <Textarea 
-                          placeholder="Décrivez votre projet, vos contraintes spécifiques, etc." 
-                          className="min-h-[100px]"
-                          {...field} 
-                        />
+                        <Input type="date" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

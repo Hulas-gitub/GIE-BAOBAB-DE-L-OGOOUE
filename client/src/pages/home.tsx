@@ -106,13 +106,13 @@ export default function Home() {
       </section>
 
       {/* Partners Section */}
-      <section className="py-20 bg-white border-y border-slate-100">
+      <section className="py-20 bg-slate-50 border-y border-slate-200">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-2xl font-heading font-bold text-slate-900 mb-4 uppercase tracking-widest">Nos Partenaires</h2>
             <div className="w-20 h-1 bg-primary mx-auto"></div>
           </div>
-          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-16">
             {[
               { name: "TotalEnergies", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/TotalEnergies_logo.svg/1200px-TotalEnergies_logo.svg.png" },
               { name: "Perenco", logo: "https://upload.wikimedia.org/wikipedia/fr/b/bd/Perenco_Logo.svg" },
@@ -120,15 +120,18 @@ export default function Home() {
               { name: "COMILOG", logo: "https://upload.wikimedia.org/wikipedia/fr/4/4e/Logo_Comilog.png" },
               { name: "Aéroport de Libreville", logo: "https://www.adlgabon.com/wp-content/uploads/2018/10/logo-adl.png" }
             ].map((partner, i) => (
-              <div key={i} className="h-12 md:h-16 w-32 md:w-40 flex items-center justify-center">
-                <img 
-                  src={partner.logo} 
-                  alt={partner.name} 
-                  className="max-h-full max-w-full object-contain"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = `https://via.placeholder.com/150x50?text=${partner.name}`;
-                  }}
-                />
+              <div key={i} className="flex flex-col items-center gap-3 group">
+                <div className="h-16 md:h-20 w-32 md:w-40 flex items-center justify-center bg-white p-4 rounded-xl shadow-sm border border-slate-100 group-hover:shadow-md transition-all duration-300">
+                  <img 
+                    src={partner.logo} 
+                    alt={partner.name} 
+                    className="max-h-full max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = `https://via.placeholder.com/150x50?text=${partner.name}`;
+                    }}
+                  />
+                </div>
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter group-hover:text-primary transition-colors">{partner.name}</span>
               </div>
             ))}
           </div>

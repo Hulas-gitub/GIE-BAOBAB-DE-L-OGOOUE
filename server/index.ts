@@ -59,6 +59,54 @@ app.use((req, res, next) => {
   next();
 });
 
+/**
+ * Fonction pour essayer de démarrer le serveur sur un port donné
+ * Si le port est occupé, essaie le port suivant automatiquement
+ */
+async function startServer(initialPort: number, maxAttempts: number = 10): Promise<void> {
+  let currentPort = initialPort;
+  let attempts = 0;
+
+  while (attempts < maxAttempts) {
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const server = httpServer.listen(
+          currentPort,
+          () => {
+            log(`🚀 Serveur démarré avec succès sur le port ${currentPort}`);
+            log(`   Accédez à: http://localhost:${currentPort}`);
+            resolve();
+          }
+        );
+
+        server.on("error", (err: any) => {
+          if (err.code === "EADDRINUSE") {
+            reject(new Error(`Port ${currentPort} est déjà utilisé`));
+          } else {
+            reject(err);
+          }
+        });
+      });
+
+      // Si on arrive ici, le serveur a démarré avec succès
+      return;
+    } catch (error: any) {
+      if (error.message.includes("déjà utilisé")) {
+        log(`⚠️  Port ${currentPort} occupé, essai du port ${currentPort + 1}...`);
+        currentPort++;
+        attempts++;
+      } else {
+        // Autre type d'erreur, on la propage
+        throw error;
+      }
+    }
+  }
+
+  throw new Error(
+    `Impossible de démarrer le serveur après ${maxAttempts} tentatives (ports ${initialPort}-${initialPort + maxAttempts - 1})`
+  );
+}
+
 (async () => {
   await registerRoutes(httpServer, app);
 
@@ -85,19 +133,13 @@ app.use((req, res, next) => {
     await setupVite(httpServer, app);
   }
 
-  // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || "5000", 10);
-  httpServer.listen(
-    {
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    },
-    () => {
-      log(`serving on port ${port}`);
-    },
-  );
+  // Démarrage du serveur avec gestion automatique des ports
+  const initialPort = parseInt(process.env.PORT || "5000", 10);
+  
+  try {
+    await startServer(initialPort);
+  } catch (error) {
+    console.error("❌ Erreur fatale lors du démarrage du serveur:", error);
+    process.exit(1);
+  }
 })();

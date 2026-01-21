@@ -42,7 +42,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Phone className="h-4 w-4" /> +241 01 23 45 67
             </span>
             <span className="flex items-center gap-2">
-              <Mail className="h-4 w-4" /> contact@gie-baobab.com
+              <Mail className="h-4 w-4" /> giedelogooué2026@gmail.com
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -64,7 +64,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           {/* Logo */}
           <Link href="/">
             <a className="flex items-center gap-2">
-              <img src="/attached_assets/GIE_1768913784409.png" alt="GIE BAOBAB" className="h-16 w-auto object-contain" />
+              <img src={`${import.meta.env.BASE_URL}GIE_1768913784409.png`}     alt="GIE BAOBAB" className="h-15 w-auto object-contain" />
               <div className="hidden lg:block leading-tight">
                 <h1 className="font-heading font-bold text-lg text-primary">GIE BAOBAB</h1>
                 <p className="text-xs text-muted-foreground tracking-widest">DE L'OGOOUE</p>
@@ -223,7 +223,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {/* Brand */}
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <img src="/attached_assets/GIE_1768913784409.png" alt="GIE Logo" className="h-12 w-auto bg-white rounded p-1" />
+                <img src={`${import.meta.env.BASE_URL}GIE_1768913784409.png`} alt="GIE Logo"className="h-20 w-auto bg-white rounded p-1"/>
+
                 <span className="font-heading font-bold text-xl text-white">GIE BAOBAB</span>
               </div>
               <p className="text-sm text-slate-400">
@@ -286,12 +287,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
             <div className="text-center md:text-left">
               <p>&copy; {new Date().getFullYear()} GIE BAOBAB DE L'OGOOUE. Tous droits réservés.</p>
-              <p className="mt-1 text-[10px] opacity-50 uppercase tracking-widest font-bold text-primary italic">DESIGN réalisé par DJYEMBI HULAS BRILYS</p>
+               <p className="text-center md:text-left "> Design réalisé par DJYEMBI DJYEMBI HULAS BRILY</p>
             </div>
             <div className="flex gap-6">
               <a href="#" className="hover:text-slate-300">Mentions Légales</a>
               <a href="#" className="hover:text-slate-300">Confidentialité</a>
-              <a href="#" className="hover:text-slate-300">CGU</a>
             </div>
           </div>
         </div>

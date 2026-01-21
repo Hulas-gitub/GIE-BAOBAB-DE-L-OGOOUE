@@ -10,6 +10,34 @@ import { toast } from "@/hooks/use-toast";
 import LoginModal from "@/components/login-modal";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+function getYoutubeEmbedUrl(url?: string): string {
+  if (!url) return "";
+
+  // ✅ YouTube Shorts : https://www.youtube.com/shorts/VIDEO_ID
+  if (url.includes("/shorts/")) {
+    const id = url.split("/shorts/")[1].split("?")[0];
+    return `https://www.youtube.com/embed/${id}`;
+  }
+
+  // https://www.youtube.com/watch?v=VIDEO_ID
+  if (url.includes("watch?v=")) {
+    const id = url.split("watch?v=")[1].split("&")[0];
+    return `https://www.youtube.com/embed/${id}`;
+  }
+
+  // https://youtu.be/VIDEO_ID
+  if (url.includes("youtu.be/")) {
+    const id = url.split("youtu.be/")[1].split("?")[0];
+    return `https://www.youtube.com/embed/${id}`;
+  }
+
+  // Déjà au bon format embed
+  if (url.includes("youtube.com/embed")) {
+    return url;
+  }
+
+  return "";
+}
 
 export default function NewsPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -134,31 +162,30 @@ export default function NewsPage() {
           <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
             {filteredNews.map((item) => (
               <div key={item.id} className="group border rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 bg-white flex flex-col h-full border-slate-100">
-                  <div className="relative h-64 overflow-hidden">
-                    {/* Simulated video/HD image of African people with video variation */}
-                    {item.video ? (
-                      <div className="w-full h-full bg-slate-900 flex items-center justify-center group-hover:scale-110 transition-transform duration-1000 relative">
-                        <iframe 
-                          src={item.video} 
-                          className="w-full h-full pointer-events-none opacity-80"
-                          allow="autoplay; encrypted-media"
-                        ></iframe>
-                        <div className="absolute inset-0 flex items-center justify-center bg-slate-900/40">
-                          <Play className="w-12 h-12 text-white fill-white shadow-2xl" />
-                        </div>
-                      </div>
-                    ) : (
-                      <img 
-                        src={item.image} 
-                        alt={item.title} 
-                        className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                      />
-                    )}
-                    <Badge className="absolute top-4 right-4 bg-primary/90 text-white border-none px-4 py-1 font-bold">
-                      {item.category}
-                    </Badge>
-                  </div>
-                
+              <div className="relative h-64 overflow-hidden">
+  {item.video ? (
+    <div className="w-full h-full relative bg-black">
+      <iframe
+        src={getYoutubeEmbedUrl(item.video)}
+        title={item.title}
+        className="w-full h-full"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+      ></iframe>
+    </div>
+  ) : (
+    <img
+      src={item.image}
+      alt={item.title}
+      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+    />
+  )}
+
+  <Badge className="absolute top-4 right-4 bg-primary/90 text-white border-none px-4 py-1 font-bold z-10">
+    {item.category}
+  </Badge>
+</div>
+
                 <div className="p-6 flex-1 flex flex-col">
                   <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4 uppercase font-bold tracking-widest">
                     <Calendar className="h-3 w-3" />

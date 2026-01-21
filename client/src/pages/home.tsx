@@ -1,13 +1,13 @@
 import Layout from "@/components/layout";
 import HeroSlider from "@/components/hero-slider";
 import { subsidiaries, mainStats, testimonials, news } from "@/lib/data";
-import { ArrowRight, Quote, ChevronRight, Play } from "lucide-react";
+import { ArrowRight, Quote, ChevronRight, Play, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import React, { useState, useEffect, useRef } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { motion, useScroll, useTransform, useSpring, useInView } from "framer-motion";
-import { useEffect, useState, useRef } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -59,35 +59,129 @@ function Counter({ value, label, icon: Icon }: any) {
 }
 
 function SubsidiaryCard({ sub }: { sub: any }) {
+  const [isVisible, setIsVisible] = React.useState(false);
+  const cardRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (cardRef.current) {
+      observer.observe(cardRef.current);
+    }
+
+    return () => {
+      if (cardRef.current) {
+        observer.unobserve(cardRef.current);
+      }
+    };
+  }, []);
+
   return (
     <Link href={`/filiale/${sub.slug}`}>
-      <div className="group block h-full cursor-pointer">
-        <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-2xl border-none bg-white rounded-[2rem]">
-          <div className="p-8 flex flex-col items-center text-center h-full">
-            <div className="h-44 w-full flex items-center justify-center mb-6 bg-slate-50 rounded-[1.5rem] p-6 group-hover:scale-110 transition-transform duration-700 shadow-inner overflow-hidden">
-              <img 
-                src={sub.logo} 
-                alt={sub.name} 
-                className="w-full h-full object-contain"
-                loading="eager"
-              />
-            </div>
-            <h3 className="text-lg font-heading font-extrabold mb-3 group-hover:text-primary transition-colors leading-tight uppercase tracking-tighter">
-              {sub.name}
-            </h3>
-            <p className="text-slate-500 text-[10px] mb-6 line-clamp-3 uppercase font-semibold tracking-widest opacity-60">
-              {sub.tagline}
-            </p>
-            <div className="mt-auto flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 group-hover:bg-primary group-hover:text-white transition-all shadow-md group-hover:shadow-primary/30">
-              <ArrowRight className="w-6 h-6" />
-            </div>
+      <div 
+        ref={cardRef}
+        className={`group block h-full cursor-pointer transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+        style={{ transitionDelay: `${Math.random() * 200}ms` }}
+      >
+        <div className="p-6 flex flex-col items-center text-center h-full">
+          <div className="logo-hover-container h-44 w-full flex items-center justify-center mb-6 p-6 transition-transform duration-700 overflow-hidden relative">
+            <img 
+              src={sub.logo} 
+              alt={sub.name} 
+              className="logo-hover-img w-full h-full object-contain"
+              loading="eager"
+            />
           </div>
-        </Card>
+          <h3 className="text-lg font-heading font-extrabold mb-3 transition-colors leading-tight uppercase tracking-tighter text-slate-800">
+            {sub.name}
+          </h3>
+          <p className="text-slate-500 text-[10px] mb-6 line-clamp-3 uppercase font-semibold tracking-widest opacity-60">
+            {sub.tagline}
+          </p>
+        </div>
+        
+        <style jsx>{`
+          @keyframes shimmer-gold {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+          }
+
+          @keyframes glow-gold {
+            0%, 100% {
+              box-shadow: 0 0 20px rgba(251, 191, 36, 0.4),
+                          0 0 40px rgba(253, 224, 71, 0.3),
+                          0 0 60px rgba(252, 211, 77, 0.2);
+            }
+            50% {
+              box-shadow: 0 0 35px rgba(251, 191, 36, 0.6),
+                          0 0 70px rgba(253, 224, 71, 0.5),
+                          0 0 100px rgba(252, 211, 77, 0.3);
+            }
+          }
+
+          @keyframes float-up {
+            0%, 100% {
+              transform: translateY(0px);
+            }
+            50% {
+              transform: translateY(-8px);
+            }
+          }
+
+          .logo-hover-container::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 1.5rem;
+            background: linear-gradient(
+              90deg,
+              transparent,
+              #fbbf24,
+              #fde047,
+              #fcd34d,
+              #fbbf24,
+              transparent
+            );
+            background-size: 200% 100%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+            filter: blur(10px);
+          }
+
+          .group:hover .logo-hover-container::before {
+            opacity: 1;
+            animation: shimmer-gold 2s linear infinite, glow-gold 2s ease-in-out infinite;
+          }
+
+          .group:hover .logo-hover-container {
+            animation: float-up 1s ease-in-out infinite;
+          }
+
+          .logo-hover-img {
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+          }
+
+          .group:hover .logo-hover-img {
+            filter: brightness(1.15) drop-shadow(0 8px 20px rgba(251, 191, 36, 0.5));
+            transform: scale(1.12);
+          }
+        `}</style>
       </div>
     </Link>
   );
 }
-
 export default function Home() {
   return (
     <Layout>
@@ -104,39 +198,67 @@ export default function Home() {
           </div>
         </div>
       </section>
+{/* Partners Section */}
+<section className="py-20 bg-slate-50 border-y border-slate-200">
+  <div className="container mx-auto px-4">
+    <div className="text-center mb-12">
+      <h2 className="text-2xl font-heading font-bold text-slate-900 mb-4 uppercase tracking-widest">
+        Nos Partenaires
+      </h2>
+      <div className="w-20 h-1 bg-primary mx-auto"></div>
+    </div>
 
-      {/* Partners Section */}
-      <section className="py-20 bg-slate-50 border-y border-slate-200">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl font-heading font-bold text-slate-900 mb-4 uppercase tracking-widest">Nos Partenaires</h2>
-            <div className="w-20 h-1 bg-primary mx-auto"></div>
+    <div className="flex flex-wrap justify-center items-center gap-12 md:gap-16">
+      {[
+        { name: "TotalEnergies", logo: "totalenergies.png" },
+        { name: "Perenco", logo: "perenco.png" },
+        { name: "BGFIBank", logo: "bgfi.png" },
+        { name: "COMILOG", logo: "comilog.png" },
+        { name: "MOOV AFRICA", logo: "moov.png" }
+      ].map((partner, i) => (
+        <div
+          key={i}
+          className="flex flex-col items-center gap-3 group"
+        >
+          <div
+            className="
+              h-20 w-40 flex items-center justify-center
+              bg-white p-4 rounded-xl
+              border border-slate-100
+              shadow-sm
+              transition-all duration-500 ease-out
+              group-hover:shadow-[0_0_28px_rgba(212,175,55,0.5)]
+              group-hover:border-[rgba(212,175,55,0.7)]
+              group-hover:scale-105
+            "
+          >
+            <img
+              src={partner.logo}
+              alt={partner.name}
+              className="
+                max-h-full max-w-full object-contain
+                transition-transform duration-500 ease-out
+                group-hover:scale-105
+                group-hover:drop-shadow-[0_0_14px_rgba(212,175,55,0.7)]
+              "
+            />
           </div>
-          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-16">
-            {[
-              { name: "TotalEnergies", logo: "https://logo.clearbit.com/totalenergies.com" },
-              { name: "Perenco", logo: "https://logo.clearbit.com/perenco.com" },
-              { name: "BGFIBank", logo: "https://logo.clearbit.com/bgfi.com" },
-              { name: "COMILOG", logo: "https://logo.clearbit.com/eramet.com" },
-              { name: "ADL - Aéroport de Libreville", logo: "https://logo.clearbit.com/adlgabon.com" }
-            ].map((partner, i) => (
-              <div key={i} className="flex flex-col items-center gap-3 group">
-                <div className="h-20 w-40 flex items-center justify-center bg-white p-4 rounded-xl shadow-sm border border-slate-100 group-hover:shadow-md transition-all duration-300 overflow-hidden">
-                  <img 
-                    src={partner.logo} 
-                    alt={partner.name} 
-                    className="max-h-full max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500 scale-110"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(partner.name)}&background=0284c7&color=fff&bold=true&length=2&size=128`;
-                    }}
-                  />
-                </div>
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter group-hover:text-primary transition-colors">{partner.name}</span>
-              </div>
-            ))}
-          </div>
+
+          <span
+            className="
+              text-[10px] font-bold uppercase tracking-tighter
+              text-slate-400
+              transition-colors duration-300
+              group-hover:text-[#d4af37]
+            "
+          >
+            {partner.name}
+          </span>
         </div>
-      </section>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* Subsidiaries Grid */}
       <section className="py-20 bg-slate-50">
@@ -287,21 +409,48 @@ function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-24 bg-[#0A0E1A] text-white mb-20">
-      <div className="container mx-auto px-4 text-center">
-        <p className="text-[#FFD700] font-bold text-xs tracking-[0.3em] mb-4 uppercase">Notre Force</p>
-        <h2 className="text-3xl md:text-5xl font-heading font-bold mb-16 tracking-tight">Pourquoi choisir le<br />GIE BAOBAB ?</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {reasons.map((reason, idx) => (
-            <div key={idx} className="group p-10 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:bg-white/[0.04] transition-all duration-500 hover:-translate-y-2">
-              {reason.icon}
-              <h3 className="text-lg font-bold mb-4 tracking-wider uppercase">{reason.title}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed max-w-[200px] mx-auto">{reason.description}</p>
-            </div>
-          ))}
+    <>
+      <section className="py-24 bg-[#0A0E1A] text-white mb-20">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-[#FFD700] font-bold text-xs tracking-[0.3em] mb-4 uppercase">Notre Force</p>
+          <h2 className="text-3xl md:text-5xl font-heading font-bold mb-16 tracking-tight">Pourquoi choisir le<br />GIE BAOBAB ?</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {reasons.map((reason, idx) => (
+              <div key={idx} className="group p-10 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:bg-white/[0.04] transition-all duration-500 hover:-translate-y-2">
+                {reason.icon}
+                <h3 className="text-lg font-bold mb-4 tracking-wider uppercase">{reason.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed max-w-[200px] mx-auto">{reason.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-32 bg-white relative">
+        <div className="container mx-auto px-4 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            whileHover={{ backgroundColor: "#fefce8" }}
+            className="bg-primary p-20 rounded-[4rem] shadow-2xl text-white relative overflow-hidden group transition-all duration-700"
+          >
+            <div className="absolute top-0 right-0 p-12 opacity-10">
+              <ShieldCheck size={200} />
+            </div>
+            <h2 className="text-5xl font-black mb-8 relative z-10">Prêt à démarrer votre projet ?</h2>
+            <p className="text-xl text-gray-200 mb-12 max-w-2xl mx-auto relative z-10 font-medium leading-relaxed">
+              Nos experts sont là pour vous accompagner. Demandez une étude personnalisée dès aujourd'hui.
+            </p>
+            <Link href="/contact">
+              <Button size="lg" className="bg-white text-primary h-20 px-16 rounded-[2rem] text-xl font-black shadow-2xl hover:scale-110 transition-all flex gap-4 mx-auto group/btn">
+                CONTACTEZ-NOUS <ArrowRight className="group-hover/btn:translate-x-2 transition-transform" />
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+    </>
   );
 }

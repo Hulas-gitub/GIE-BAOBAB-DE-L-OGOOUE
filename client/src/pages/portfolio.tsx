@@ -11,15 +11,15 @@ const projects = [
     title: "Aménagement Paysager - Résidence Sablière",
     category: "CEVEB",
     year: "2025",
-    image: "https://images.unsplash.com/photo-1558905734-b83d442a1b41?auto=format&fit=crop&q=80&w=800",
+    image: "sable.png",
     description: "Création complète d'un jardin tropical avec système d'arrosage automatique."
   },
   {
     id: 2,
-    title: "Construction Immeuble R+5",
+    title: "Promotion Villa R+5",
     category: "SCI TRIOMPHAL",
     year: "2024",
-    image: "https://images.unsplash.com/photo-1600585154340-be6199f7d009?auto=format&fit=crop&q=80&w=800",
+    image: "vila.png",
     description: "Promotion immobilière au centre-ville, standing de luxe."
   },
   {
@@ -48,10 +48,10 @@ const projects = [
   },
   {
     id: 6,
-    title: "Entretien Siège Banque Centrale",
+    title: "Entretien Siège BGFIBANK",
     category: "CEVEB",
     year: "2025",
-    image: "https://images.unsplash.com/photo-1558905734-b83d442a1b41?auto=format&fit=crop&q=80&w=800",
+    image: "BGFIBank.png",
     description: "Contrat annuel d'entretien des espaces verts et plantes intérieures."
   }
 ];

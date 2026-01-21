@@ -114,20 +114,20 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap justify-center items-center gap-12 md:gap-16">
             {[
-              { name: "TotalEnergies", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/TotalEnergies_logo.svg/1200px-TotalEnergies_logo.svg.png" },
-              { name: "Perenco", logo: "https://upload.wikimedia.org/wikipedia/fr/b/bd/Perenco_Logo.svg" },
-              { name: "BGFIBank", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/BGFIBank_logo.svg/1024px-BGFIBank_logo.svg.png" },
-              { name: "COMILOG", logo: "https://upload.wikimedia.org/wikipedia/fr/4/4e/Logo_Comilog.png" },
-              { name: "Aéroport de Libreville", logo: "https://www.adlgabon.com/wp-content/uploads/2018/10/logo-adl.png" }
+              { name: "TotalEnergies", logo: "https://logo.clearbit.com/totalenergies.com" },
+              { name: "Perenco", logo: "https://logo.clearbit.com/perenco.com" },
+              { name: "BGFIBank", logo: "https://logo.clearbit.com/bgfi.com" },
+              { name: "COMILOG", logo: "https://logo.clearbit.com/eramet.com" },
+              { name: "ADL - Aéroport de Libreville", logo: "https://logo.clearbit.com/adlgabon.com" }
             ].map((partner, i) => (
               <div key={i} className="flex flex-col items-center gap-3 group">
-                <div className="h-16 md:h-20 w-32 md:w-40 flex items-center justify-center bg-white p-4 rounded-xl shadow-sm border border-slate-100 group-hover:shadow-md transition-all duration-300">
+                <div className="h-20 w-40 flex items-center justify-center bg-white p-4 rounded-xl shadow-sm border border-slate-100 group-hover:shadow-md transition-all duration-300 overflow-hidden">
                   <img 
                     src={partner.logo} 
                     alt={partner.name} 
-                    className="max-h-full max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500"
+                    className="max-h-full max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-500 scale-110"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = `https://via.placeholder.com/150x50?text=${partner.name}`;
+                      (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(partner.name)}&background=0284c7&color=fff&bold=true&length=2&size=128`;
                     }}
                   />
                 </div>
@@ -246,6 +246,62 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <WhyChooseUs />
     </Layout>
+  );
+}
+
+function WhyChooseUs() {
+  const reasons = [
+    {
+      title: "FIABILITÉ & INTÉGRITÉ",
+      description: "Des processus certifiés et une éthique de travail irréprochable.",
+      icon: <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-500">
+        <svg className="w-6 h-6 text-[#FFD700]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+      </div>
+    },
+    {
+      title: "EXPERTISE GABONAISE",
+      description: "Une connaissance parfaite du terrain et des besoins locaux.",
+      icon: <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-500">
+        <svg className="w-6 h-6 text-[#FFD700]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="12" cy="8" r="7" />
+          <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+        </svg>
+      </div>
+    },
+    {
+      title: "INNOVATION CONTINUE",
+      description: "Des solutions modernes et durables pour chaque secteur.",
+      icon: <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-500">
+        <svg className="w-6 h-6 text-[#FFD700]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+          <polyline points="17 6 23 6 23 12" />
+        </svg>
+      </div>
+    }
+  ];
+
+  return (
+    <section className="py-24 bg-[#0A0E1A] text-white">
+      <div className="container mx-auto px-4 text-center">
+        <p className="text-[#FFD700] font-bold text-xs tracking-[0.3em] mb-4 uppercase">Notre Force</p>
+        <h2 className="text-3xl md:text-5xl font-heading font-bold mb-16 tracking-tight">Pourquoi choisir le<br />GIE BAOBAB ?</h2>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          {reasons.map((reason, idx) => (
+            <div key={idx} className="group p-10 rounded-3xl bg-white/[0.02] border border-white/[0.05] hover:bg-white/[0.04] transition-all duration-500 hover:-translate-y-2">
+              {reason.icon}
+              <h3 className="text-lg font-bold mb-4 tracking-wider uppercase">{reason.title}</h3>
+              <p className="text-slate-400 text-sm leading-relaxed max-w-[200px] mx-auto">{reason.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

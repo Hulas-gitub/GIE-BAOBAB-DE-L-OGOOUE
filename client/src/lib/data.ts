@@ -42,7 +42,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/SCI_TRIONPHAL_1768913784410.png",
     description: "Votre partenaire de confiance pour tous vos projets immobiliers et fonciers.",
     tagline: "L'immobilier d'exception",
-    heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1513584684374-8bdb7483fe8f?auto=format&fit=crop&q=80&w=1600",
     services: ["Achat et Vente", "Location et Gérance", "Promotion immobilière", "Conseil en investissement", "Gestion de syndic"],
     features: ["Portefeuille exclusif", "Accompagnement juridique", "Transparence totale", "Visites virtuelles"],
     stats: [{ label: "Biens gérés", value: "500+" }, { label: "Ventes réalisées", value: "200+" }]
@@ -57,7 +57,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/SERVICE_GLOBAL_1768913784411.png",
     description: "Solutions complètes de mobility : vente, location et entretien automobile.",
     tagline: "La route en toute sérénité",
-    heroImage: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=1600",
     services: ["Location de véhicules", "Vente de véhicules neufs/occasion", "Lavage auto professionnel", "Entretien rapide", "Gestion de flotte"],
     features: ["Véhicules récents", "Assurance tous risques", "Service 24/7", "Prix compétitifs"],
     stats: [{ label: "Véhicules en parc", value: "120" }, { label: "Locations/mois", value: "450" }]

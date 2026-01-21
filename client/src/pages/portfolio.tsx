@@ -11,7 +11,7 @@ const projects = [
     title: "Aménagement Paysager - Résidence Sablière",
     category: "CEVEB",
     year: "2025",
-    image: "/attached_assets/stock_images/beautiful_landscaped_5e797217.jpg",
+    image: "https://images.unsplash.com/photo-1558905734-b83d442a1b41?auto=format&fit=crop&q=80&w=800",
     description: "Création complète d'un jardin tropical avec système d'arrosage automatique."
   },
   {
@@ -19,7 +19,7 @@ const projects = [
     title: "Construction Immeuble R+5",
     category: "SCI TRIOMPHAL",
     year: "2024",
-    image: "/attached_assets/stock_images/luxury_modern_apartm_43f9aed4.jpg",
+    image: "https://images.unsplash.com/photo-1600585154340-be6199f7d009?auto=format&fit=crop&q=80&w=800",
     description: "Promotion immobilière au centre-ville, standing de luxe."
   },
   {
@@ -27,7 +27,7 @@ const projects = [
     title: "Gala de Charité - Présidence",
     category: "AVA PROD",
     year: "2025",
-    image: "/attached_assets/stock_images/elegant_event_cateri_ddf0eb93.jpg",
+    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=800",
     description: "Organisation complète, sonorisation, lumière et traiteur pour 500 personnes."
   },
   {
@@ -35,7 +35,7 @@ const projects = [
     title: "Fourniture Cantines Scolaires",
     category: "FEA ALIM",
     year: "2025",
-    image: "/attached_assets/stock_images/poultry_farm_agricul_422aff11.jpg",
+    image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&q=80&w=800",
     description: "Approvisionnement hebdomadaire en produits frais locaux pour 10 écoles."
   },
   {
@@ -43,7 +43,7 @@ const projects = [
     title: "Location Flotte ONG Environnement",
     category: "CA-SERVICE",
     year: "2024",
-    image: "/attached_assets/stock_images/fleet_of_modern_rent_93de61c7.jpg",
+    image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800",
     description: "Mise à disposition de 15 pickups 4x4 pour mission en forêt."
   },
   {
@@ -51,7 +51,7 @@ const projects = [
     title: "Entretien Siège Banque Centrale",
     category: "CEVEB",
     year: "2025",
-    image: "/attached_assets/stock_images/garden-maintenance.jpg",
+    image: "https://images.unsplash.com/photo-1558905734-b83d442a1b41?auto=format&fit=crop&q=80&w=800",
     description: "Contrat annuel d'entretien des espaces verts et plantes intérieures."
   }
 ];

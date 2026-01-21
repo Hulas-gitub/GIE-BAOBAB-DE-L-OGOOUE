@@ -19,7 +19,7 @@ export default function HeroSlider() {
   const slides = [
     {
       id: "gie-main",
-      image: "/attached_assets/stock_images/professional_busines_887c9534.jpg",
+      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1600",
       title: "GIE BAOBAB DE L'OGOOUE",
       subtitle: "L'excellence multisectorielle au service du Gabon",
       description: "Un groupement unique réunissant expertise et innovation dans 5 secteurs clés.",

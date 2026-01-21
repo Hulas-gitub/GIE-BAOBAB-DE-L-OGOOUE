@@ -58,7 +58,7 @@ export default function AboutPage() {
             </div>
             <div className="relative">
               <img 
-                src="/attached_assets/stock_images/professional_busines_887c9534.jpg" 
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1600" 
                 alt="GIE Headquarters" 
                 className="rounded-2xl shadow-2xl z-10 relative"
               />

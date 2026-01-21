@@ -287,7 +287,7 @@ function WhyChooseUs() {
   ];
 
   return (
-    <section className="py-24 bg-[#0A0E1A] text-white">
+    <section className="py-24 bg-[#0A0E1A] text-white mb-20">
       <div className="container mx-auto px-4 text-center">
         <p className="text-[#FFD700] font-bold text-xs tracking-[0.3em] mb-4 uppercase">Notre Force</p>
         <h2 className="text-3xl md:text-5xl font-heading font-bold mb-16 tracking-tight">Pourquoi choisir le<br />GIE BAOBAB ?</h2>

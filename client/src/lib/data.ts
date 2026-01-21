@@ -42,7 +42,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/SCI_TRIONPHAL_1768913784410.png",
     description: "Votre partenaire de confiance pour tous vos projets immobiliers et fonciers.",
     tagline: "L'immobilier d'exception",
-    heroImage: "https://images.unsplash.com/photo-1600585154340-be6199f7d009?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=1600",
     services: ["Achat et Vente", "Location et Gérance", "Promotion immobilière", "Conseil en investissement", "Gestion de syndic"],
     features: ["Portefeuille exclusif", "Accompagnement juridique", "Transparence totale", "Visites virtuelles"],
     stats: [{ label: "Biens gérés", value: "500+" }, { label: "Ventes réalisées", value: "200+" }]

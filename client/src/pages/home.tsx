@@ -58,6 +58,36 @@ function Counter({ value, label, icon: Icon }: any) {
   );
 }
 
+function SubsidiaryCard({ sub }: { sub: any }) {
+  return (
+    <Link href={`/filiale/${sub.slug}`}>
+      <div className="group block h-full cursor-pointer">
+        <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-2xl border-none bg-white rounded-[2rem]">
+          <div className="p-8 flex flex-col items-center text-center h-full">
+            <div className="h-44 w-full flex items-center justify-center mb-6 bg-slate-50 rounded-[1.5rem] p-6 group-hover:scale-110 transition-transform duration-700 shadow-inner overflow-hidden">
+              <img 
+                src={sub.logo} 
+                alt={sub.name} 
+                className="w-full h-full object-contain"
+                loading="eager"
+              />
+            </div>
+            <h3 className="text-lg font-heading font-extrabold mb-3 group-hover:text-primary transition-colors leading-tight uppercase tracking-tighter">
+              {sub.name}
+            </h3>
+            <p className="text-slate-500 text-[10px] mb-6 line-clamp-3 uppercase font-semibold tracking-widest opacity-60">
+              {sub.tagline}
+            </p>
+            <div className="mt-auto flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 group-hover:bg-primary group-hover:text-white transition-all shadow-md group-hover:shadow-primary/30">
+              <ArrowRight className="w-6 h-6" />
+            </div>
+          </div>
+        </Card>
+      </div>
+    </Link>
+  );
+}
+
 export default function Home() {
   return (
     <Layout>
@@ -87,30 +117,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {subsidiaries.map((sub) => (
-              <Link key={sub.id} href={`/filiale/${sub.slug}`}>
-                <div className="group block h-full cursor-pointer">
-                  <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-2xl border-none bg-white rounded-[2rem]">
-                    <div className="p-8 flex flex-col items-center text-center h-full">
-                      <div className="h-44 w-full flex items-center justify-center mb-6 bg-slate-50 rounded-[1.5rem] p-6 group-hover:scale-110 transition-transform duration-700 shadow-inner overflow-hidden">
-                        <img 
-                          src={sub.logo} 
-                          alt={sub.name} 
-                          className="w-full h-full object-contain"
-                        />
-                      </div>
-                      <h3 className="text-lg font-heading font-extrabold mb-3 group-hover:text-primary transition-colors leading-tight uppercase tracking-tighter">
-                        {sub.name}
-                      </h3>
-                      <p className="text-slate-500 text-[10px] mb-6 line-clamp-3 uppercase font-semibold tracking-widest opacity-60">
-                        {sub.tagline}
-                      </p>
-                      <div className="mt-auto flex items-center justify-center w-12 h-12 rounded-full bg-slate-100 group-hover:bg-primary group-hover:text-white transition-all shadow-md group-hover:shadow-primary/30">
-                        <ArrowRight className="w-6 h-6" />
-                      </div>
-                    </div>
-                  </Card>
-                </div>
-              </Link>
+              <SubsidiaryCard key={sub.id} sub={sub} />
             ))}
           </div>
         </div>

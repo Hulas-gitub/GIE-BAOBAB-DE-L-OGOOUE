@@ -24,6 +24,8 @@ export default function NewsPage() {
     2: [{ id: 102, user: "Alice G.", text: "Les nouveaux SUV sont magnifiques.", date: "11 Jan 2026" }]
   });
 
+  const allPublicComments = Object.values(commentsList).flat().sort((a, b) => b.id - a.id);
+
   const categories = ["Tous", "Institutionnel", ...subsidiaries.map(s => s.shortName)];
 
   const handleInteraction = (action: string) => {
@@ -128,108 +130,128 @@ export default function NewsPage() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredNews.map((item) => (
-            <div key={item.id} className="group border rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 bg-white flex flex-col h-full border-slate-100">
-                <div className="relative h-72 overflow-hidden">
-                  {/* Simulated video/HD image of African people with video variation */}
-                  {item.video ? (
-                    <div className="w-full h-full bg-slate-900 flex items-center justify-center group-hover:scale-110 transition-transform duration-1000 relative">
-                      <iframe 
-                        src={item.video} 
-                        className="w-full h-full pointer-events-none opacity-80"
-                        allow="autoplay; encrypted-media"
-                      ></iframe>
-                      <div className="absolute inset-0 flex items-center justify-center bg-slate-900/40">
-                        <Play className="w-12 h-12 text-white fill-white shadow-2xl" />
-                      </div>
-                    </div>
-                  ) : (
-                    <img 
-                      src={item.image} 
-                      alt={item.title} 
-                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
-                    />
-                  )}
-                  <Badge className="absolute top-4 right-4 bg-primary/90 text-white border-none px-4 py-1 font-bold">
-                    {item.category}
-                  </Badge>
-                </div>
-              
-              <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4 uppercase font-bold tracking-widest">
-                  <Calendar className="h-3 w-3" />
-                  {item.date}
-                </div>
-                <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-primary transition-colors leading-snug">
-                  {item.title}
-                </h3>
-                <p className="text-slate-600 text-sm line-clamp-3 mb-6 flex-1 leading-relaxed">
-                  {item.excerpt}
-                </p>
-                
-                {/* Interactions Section */}
-                <div className="pt-6 border-t border-slate-50 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex gap-4">
-                      <button 
-                        onClick={() => handleLike(item.id)}
-                        className="flex items-center gap-1.5 text-slate-500 hover:text-primary transition-colors text-sm font-medium"
-                      >
-                        <ThumbsUp className={cn("h-4 w-4", isLoggedIn && "fill-primary text-primary")} />
-                        {likes[item.id] || 0}
-                      </button>
-                      <button 
-                        onClick={() => setActiveComments(prev => ({ ...prev, [item.id]: !prev[item.id] }))}
-                        className="flex items-center gap-1.5 text-slate-500 hover:text-primary transition-colors text-sm font-medium"
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        {(commentsList[item.id]?.length || 0) + (item.id * 3)}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Comments Display Area */}
-                  {activeComments[item.id] && (
-                    <motion.div 
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      className="space-y-4 pt-4 border-t border-slate-50"
-                    >
-                      <div className="max-h-40 overflow-y-auto space-y-3 pr-2 scrollbar-hide">
-                        {(commentsList[item.id] || []).map(comment => (
-                          <div key={comment.id} className="bg-slate-50 p-3 rounded-xl text-xs">
-                            <div className="flex justify-between mb-1">
-                              <span className="font-bold text-primary">{comment.user}</span>
-                              <span className="text-slate-400">{comment.date}</span>
-                            </div>
-                            <p className="text-slate-600 italic">"{comment.text}"</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="flex gap-3 items-start">
-                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                          <User className="h-4 w-4 text-primary" />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+            {filteredNews.map((item) => (
+              <div key={item.id} className="group border rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 bg-white flex flex-col h-full border-slate-100">
+                  <div className="relative h-64 overflow-hidden">
+                    {/* Simulated video/HD image of African people with video variation */}
+                    {item.video ? (
+                      <div className="w-full h-full bg-slate-900 flex items-center justify-center group-hover:scale-110 transition-transform duration-1000 relative">
+                        <iframe 
+                          src={item.video} 
+                          className="w-full h-full pointer-events-none opacity-80"
+                          allow="autoplay; encrypted-media"
+                        ></iframe>
+                        <div className="absolute inset-0 flex items-center justify-center bg-slate-900/40">
+                          <Play className="w-12 h-12 text-white fill-white shadow-2xl" />
                         </div>
-                        <form onSubmit={(e) => handleComment(e, item.id)} className="flex-1 flex gap-2">
-                          <Input 
-                            placeholder="Écrire un commentaire..." 
-                            className="h-8 text-[10px] bg-white border-slate-200"
-                            value={commentText}
-                            onChange={(e) => setCommentText(e.target.value)}
-                          />
-                          <Button type="submit" size="icon" className="h-8 w-8 bg-primary rounded-full shrink-0">
-                            <Send className="h-3 w-3" />
-                          </Button>
-                        </form>
                       </div>
-                    </motion.div>
-                  )}
+                    ) : (
+                      <img 
+                        src={item.image} 
+                        alt={item.title} 
+                        className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                      />
+                    )}
+                    <Badge className="absolute top-4 right-4 bg-primary/90 text-white border-none px-4 py-1 font-bold">
+                      {item.category}
+                    </Badge>
+                  </div>
+                
+                <div className="p-6 flex-1 flex flex-col">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4 uppercase font-bold tracking-widest">
+                    <Calendar className="h-3 w-3" />
+                    {item.date}
+                  </div>
+                  <h3 className="text-xl font-heading font-bold mb-3 group-hover:text-primary transition-colors leading-snug">
+                    {item.title}
+                  </h3>
+                  
+                  {/* Interactions Section */}
+                  <div className="pt-6 border-t border-slate-50 space-y-4 mt-auto">
+                    <div className="flex items-center justify-between">
+                      <div className="flex gap-4">
+                        <button 
+                          onClick={() => handleLike(item.id)}
+                          className="flex items-center gap-1.5 text-slate-500 hover:text-primary transition-colors text-sm font-medium"
+                        >
+                          <ThumbsUp className={cn("h-4 w-4", isLoggedIn && "fill-primary text-primary")} />
+                          {likes[item.id] || 0}
+                        </button>
+                        <button 
+                          onClick={() => {
+                            setActiveComments(prev => ({ ...prev, [item.id]: !prev[item.id] }));
+                          }}
+                          className="flex items-center gap-1.5 text-slate-500 hover:text-primary transition-colors text-sm font-medium"
+                        >
+                          <MessageCircle className="h-4 w-4" />
+                          {(commentsList[item.id]?.length || 0) + (item.id * 3)}
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Comments Input (visible only when icon clicked and logged in) */}
+                    {activeComments[item.id] && (
+                      <motion.div 
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="pt-4 border-t border-slate-50"
+                      >
+                        {isLoggedIn ? (
+                          <div className="flex gap-3 items-start">
+                            <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                              <User className="h-4 w-4 text-primary" />
+                            </div>
+                            <form onSubmit={(e) => handleComment(e, item.id)} className="flex-1 flex gap-2">
+                              <Input 
+                                placeholder="Écrire un commentaire..." 
+                                className="h-8 text-[10px] bg-white border-slate-200"
+                                value={commentText}
+                                onChange={(e) => setCommentText(e.target.value)}
+                              />
+                              <button type="submit" className="h-8 w-8 bg-primary rounded-full shrink-0 flex items-center justify-center text-white">
+                                <Send className="h-3 w-3" />
+                              </button>
+                            </form>
+                          </div>
+                        ) : (
+                          <p className="text-[10px] text-center text-muted-foreground py-2 italic">
+                            Veuillez vous connecter pour commenter.
+                          </p>
+                        )}
+                      </motion.div>
+                    )}
+                  </div>
                 </div>
               </div>
+            ))}
+          </div>
+
+          {/* New Sidebar for All Comments */}
+          <div className="lg:col-span-1">
+            <div className="sticky top-24 bg-slate-50 rounded-2xl p-6 border border-slate-100">
+              <h3 className="text-xl font-heading font-bold mb-6 text-slate-900 flex items-center gap-2">
+                <MessageCircle className="h-5 w-5 text-primary" />
+                Espace Commentaires
+              </h3>
+              <div className="space-y-4 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+                {allPublicComments.length > 0 ? (
+                  allPublicComments.map((comment) => (
+                    <div key={comment.id} className="bg-white p-4 rounded-xl shadow-sm border border-slate-100 animate-in fade-in slide-in-from-right-2">
+                      <div className="flex justify-between mb-2">
+                        <span className="font-bold text-xs text-primary">{comment.user}</span>
+                        <span className="text-[10px] text-slate-400">{comment.date}</span>
+                      </div>
+                      <p className="text-slate-600 text-sm italic leading-relaxed">"{comment.text}"</p>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-center text-slate-400 text-sm py-8 italic">Aucun commentaire pour le moment.</p>
+                )}
+              </div>
             </div>
-          ))}
+          </div>
         </div>
 
         <LoginModal open={isLoginOpen} onOpenChange={setIsLoginOpen} onSuccess={() => setIsLoggedIn(true)} />

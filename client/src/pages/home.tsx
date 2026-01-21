@@ -105,6 +105,36 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Partners Section */}
+      <section className="py-20 bg-white border-y border-slate-100">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-2xl font-heading font-bold text-slate-900 mb-4 uppercase tracking-widest">Nos Partenaires</h2>
+            <div className="w-20 h-1 bg-primary mx-auto"></div>
+          </div>
+          <div className="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+            {[
+              { name: "TotalEnergies", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/TotalEnergies_logo.svg/1200px-TotalEnergies_logo.svg.png" },
+              { name: "Perenco", logo: "https://upload.wikimedia.org/wikipedia/fr/b/bd/Perenco_Logo.svg" },
+              { name: "BGFIBank", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/BGFIBank_logo.svg/1024px-BGFIBank_logo.svg.png" },
+              { name: "COMILOG", logo: "https://upload.wikimedia.org/wikipedia/fr/4/4e/Logo_Comilog.png" },
+              { name: "Aéroport de Libreville", logo: "https://www.adlgabon.com/wp-content/uploads/2018/10/logo-adl.png" }
+            ].map((partner, i) => (
+              <div key={i} className="h-12 md:h-16 w-32 md:w-40 flex items-center justify-center">
+                <img 
+                  src={partner.logo} 
+                  alt={partner.name} 
+                  className="max-h-full max-w-full object-contain"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = `https://via.placeholder.com/150x50?text=${partner.name}`;
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Subsidiaries Grid */}
       <section className="py-20 bg-slate-50">
         <div className="container mx-auto px-4">

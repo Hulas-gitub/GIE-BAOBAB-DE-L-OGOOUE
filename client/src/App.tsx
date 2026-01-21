@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
-import SubsidiaryPage from "@/pages/subsidiary";
+import SubsidiaryPage from "@/pages/filiales";
 import NewsPage from "@/pages/news";
 import PortfolioPage from "@/pages/portfolio";
 import ContactPage from "@/pages/contact";

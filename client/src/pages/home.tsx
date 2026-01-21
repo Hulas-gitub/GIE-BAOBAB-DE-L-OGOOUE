@@ -88,7 +88,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {subsidiaries.map((sub) => (
               <Link key={sub.id} href={`/filiale/${sub.slug}`}>
-                <a className="group block h-full">
+                <div className="group block h-full cursor-pointer">
                   <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-2xl border-none bg-white rounded-[2rem]">
                     <div className="p-8 flex flex-col items-center text-center h-full">
                       <div className="h-44 w-full flex items-center justify-center mb-6 bg-slate-50 rounded-[1.5rem] p-6 group-hover:scale-110 transition-transform duration-700 shadow-inner">
@@ -109,7 +109,7 @@ export default function Home() {
                       </div>
                     </div>
                   </Card>
-                </a>
+                </div>
               </Link>
             ))}
           </div>

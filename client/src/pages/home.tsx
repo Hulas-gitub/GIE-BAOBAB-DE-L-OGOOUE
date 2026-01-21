@@ -91,11 +91,15 @@ export default function Home() {
                 <div className="group block h-full cursor-pointer">
                   <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-2xl border-none bg-white rounded-[2rem]">
                     <div className="p-8 flex flex-col items-center text-center h-full">
-                      <div className="h-44 w-full flex items-center justify-center mb-6 bg-slate-50 rounded-[1.5rem] p-6 group-hover:scale-110 transition-transform duration-700 shadow-inner">
+                      <div className="h-44 w-full flex items-center justify-center mb-6 bg-slate-50 rounded-[1.5rem] p-6 group-hover:scale-110 transition-transform duration-700 shadow-inner overflow-hidden">
                         <img 
                           src={sub.logo} 
                           alt={sub.name} 
-                          className="max-h-full max-w-full object-contain filter drop-shadow-xl"
+                          className="w-full h-full object-contain filter drop-shadow-xl"
+                          onError={(e) => {
+                            console.error(`Error loading logo for ${sub.name}: ${sub.logo}`);
+                            (e.target as HTMLImageElement).src = 'https://via.placeholder.com/200?text=' + sub.shortName;
+                          }}
                         />
                       </div>
                       <h3 className="text-lg font-heading font-extrabold mb-3 group-hover:text-primary transition-colors leading-tight uppercase tracking-tighter">

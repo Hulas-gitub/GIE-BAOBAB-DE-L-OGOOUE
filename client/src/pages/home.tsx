@@ -42,7 +42,7 @@ function Counter({ value, label, icon: Icon }: any) {
   }, [isInView, target]);
 
   return (
-    <div ref={ref} className="text-center space-y-2">
+    <div ref={ref} className="text-center space-y-2 p-6 rounded-2xl bg-blue-50/50 border border-blue-100 shadow-sm transition-transform hover:scale-105 duration-300">
       <motion.div 
         initial={{ scale: 0.5, opacity: 0 }}
         whileInView={{ scale: 1, opacity: 1 }}
@@ -50,10 +50,10 @@ function Counter({ value, label, icon: Icon }: any) {
       >
         <Icon className="w-8 h-8" />
       </motion.div>
-      <h3 className="text-4xl md:text-5xl font-heading font-bold text-slate-900">
+      <h3 className="text-4xl md:text-5xl font-heading font-bold text-primary">
         {count}{value.includes('+') ? '+' : value.includes('%') ? '%' : ''}
       </h3>
-      <p className="text-muted-foreground font-medium uppercase tracking-widest text-xs">{label}</p>
+      <p className="text-blue-900/60 font-bold uppercase tracking-widest text-xs">{label}</p>
     </div>
   );
 }

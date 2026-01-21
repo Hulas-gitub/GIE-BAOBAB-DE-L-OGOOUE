@@ -27,7 +27,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/CEVEB_GABON_1768913784412.png",
     description: "Expert en entretien et aménagement d'espaces verts pour professionnels et particuliers.",
     tagline: "Un Monde Réel pour Vous",
-    heroImage: "https://images.unsplash.com/photo-1558905734-b83d442a1b41?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=1600",
     services: ["Entretien d'espaces verts", "Aménagement paysager", "Élagage et abattage", "Systèmes d'arrosage", "Traitements phytosanitaires"],
     features: ["Équipe qualifiée", "Matériel professionnel", "Respect de l'environnement", "Intervention rapide"],
     stats: [{ label: "Jardins entretenus", value: "150+" }, { label: "Clients satisfaits", value: "98%" }]
@@ -42,7 +42,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/SCI_TRIONPHAL_1768913784410.png",
     description: "Votre partenaire de confiance pour tous vos projets immobiliers et fonciers.",
     tagline: "L'immobilier d'exception",
-    heroImage: "https://images.unsplash.com/photo-1600585154340-be6199f7d009?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1600",
     services: ["Achat et Vente", "Location et Gérance", "Promotion immobilière", "Conseil en investissement", "Gestion de syndic"],
     features: ["Portefeuille exclusif", "Accompagnement juridique", "Transparence totale", "Visites virtuelles"],
     stats: [{ label: "Biens gérés", value: "500+" }, { label: "Ventes réalisées", value: "200+" }]

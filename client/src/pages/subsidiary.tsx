@@ -40,11 +40,11 @@ export default function SubsidiaryPage() {
           className="absolute inset-0 z-0"
         >
           <img 
-            src={sub.id === 'ceveb' ? "https://images.unsplash.com/photo-1558905734-b83d442a1b41?auto=format&fit=crop&q=80&w=1600" : 
-                 sub.id === 'sci' ? "https://images.unsplash.com/photo-1600585154340-be6199f7d009?auto=format&fit=crop&q=80&w=1600" :
+            src={sub.id === 'ceveb' ? "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&q=80&w=1600" : 
+                 sub.id === 'sci' ? "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1600" :
                  sub.id === 'ca' ? "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=1600" :
                  sub.id === 'ava' ? "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=1600" :
-                 "https://images.unsplash.com/photo-1516383274235-5f42d6c6426d?auto=format&fit=crop&q=80&w=1600"}
+                 "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&q=80&w=1600"}
             className="w-full h-full object-cover" 
             alt={sub.name} 
           />

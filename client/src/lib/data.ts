@@ -57,7 +57,7 @@ export const subsidiaries: Subsidiary[] = [
     logo: "/attached_assets/SERVICE_GLOBAL_1768913784411.png",
     description: "Solutions complètes de mobility : vente, location et entretien automobile.",
     tagline: "La route en toute sérénité",
-    heroImage: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=1600",
+    heroImage: "https://images.unsplash.com/photo-1562141961-b5d1855d7591?auto=format&fit=crop&q=80&w=1600",
     services: ["Location de véhicules", "Vente de véhicules neufs/occasion", "Lavage auto professionnel", "Entretien rapide", "Gestion de flotte"],
     features: ["Véhicules récents", "Assurance tous risques", "Service 24/7", "Prix compétitifs"],
     stats: [{ label: "Véhicules en parc", value: "120" }, { label: "Locations/mois", value: "450" }]

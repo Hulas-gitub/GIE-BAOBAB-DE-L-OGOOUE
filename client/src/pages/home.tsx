@@ -95,11 +95,7 @@ export default function Home() {
                         <img 
                           src={sub.logo} 
                           alt={sub.name} 
-                          className="w-full h-full object-contain filter drop-shadow-xl"
-                          onError={(e) => {
-                            console.error(`Error loading logo for ${sub.name}: ${sub.logo}`);
-                            (e.target as HTMLImageElement).src = 'https://via.placeholder.com/200?text=' + sub.shortName;
-                          }}
+                          className="w-full h-full object-contain"
                         />
                       </div>
                       <h3 className="text-lg font-heading font-extrabold mb-3 group-hover:text-primary transition-colors leading-tight uppercase tracking-tighter">
